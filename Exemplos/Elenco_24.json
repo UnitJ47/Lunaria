@@ -1,0 +1,671 @@
+{
+  "system": {
+    "_gameTitle": "As constelações do vale",
+    "_versionId": 33
+  },
+  "party": {
+    "_actors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "_gold": 4590,
+    "_items": {
+      "1": 3,
+      "2": 12,
+      "5": 2
+    },
+    "_weapons": {},
+    "_armors": {}
+  },
+  "actors": {
+    "_data": [
+      null,
+      {
+        "_name": "Lumi",
+        "_nickname": "das marés",
+        "_classId": 1,
+        "_level": 17,
+        "_hp": 528,
+        "_mp": 186,
+        "_tp": 7,
+        "_exp": {
+          "1": 29350
+        },
+        "_skills": [
+          1,
+          7
+        ],
+        "_paramPlus": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "_name": "Sora",
+        "_nickname": "do vale",
+        "_classId": 2,
+        "_level": 30,
+        "_hp": 932,
+        "_mp": 328,
+        "_tp": 14,
+        "_exp": {
+          "2": 90450
+        },
+        "_skills": [
+          2,
+          8,
+          14
+        ],
+        "_paramPlus": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ]
+      },
+      {
+        "_name": "Yara",
+        "_nickname": "da lua",
+        "_classId": 3,
+        "_level": 16,
+        "_hp": 499,
+        "_mp": 173,
+        "_tp": 21,
+        "_exp": {
+          "3": 26050
+        },
+        "_skills": [
+          3
+        ],
+        "_paramPlus": [
+          6,
+          9,
+          12,
+          15,
+          18,
+          0,
+          3,
+          6
+        ]
+      },
+      {
+        "_name": "Leon",
+        "_nickname": "do bosque",
+        "_classId": 4,
+        "_level": 29,
+        "_hp": 903,
+        "_mp": 315,
+        "_tp": 28,
+        "_exp": {
+          "4": 84550
+        },
+        "_skills": [
+          4,
+          10
+        ],
+        "_paramPlus": [
+          8,
+          12,
+          16,
+          20,
+          3,
+          7,
+          11,
+          15
+        ]
+      },
+      {
+        "_name": "Nilo",
+        "_nickname": "da alvorada",
+        "_classId": 5,
+        "_level": 15,
+        "_hp": 470,
+        "_mp": 160,
+        "_tp": 35,
+        "_exp": {
+          "5": 22950
+        },
+        "_skills": [
+          5,
+          11,
+          17
+        ],
+        "_paramPlus": [
+          10,
+          15,
+          20,
+          4,
+          9,
+          14,
+          19,
+          3
+        ]
+      },
+      {
+        "_name": "Brisa",
+        "_nickname": "das nuvens",
+        "_classId": 6,
+        "_level": 28,
+        "_hp": 874,
+        "_mp": 302,
+        "_tp": 42,
+        "_exp": {
+          "6": 78850
+        },
+        "_skills": [
+          6
+        ],
+        "_paramPlus": [
+          12,
+          18,
+          3,
+          9,
+          15,
+          0,
+          6,
+          12
+        ]
+      },
+      {
+        "_name": "Iris",
+        "_nickname": "das marés",
+        "_classId": 1,
+        "_level": 14,
+        "_hp": 441,
+        "_mp": 153,
+        "_tp": 49,
+        "_exp": {
+          "1": 20050
+        },
+        "_skills": [
+          1,
+          7
+        ],
+        "_paramPlus": [
+          8,
+          15,
+          1,
+          8,
+          15,
+          1,
+          8,
+          15
+        ]
+      },
+      {
+        "_name": "Ravi",
+        "_nickname": "do vale",
+        "_classId": 2,
+        "_level": 27,
+        "_hp": 845,
+        "_mp": 295,
+        "_tp": 56,
+        "_exp": {
+          "2": 73350
+        },
+        "_skills": [
+          2,
+          8,
+          14
+        ],
+        "_paramPlus": [
+          10,
+          18,
+          5,
+          13,
+          0,
+          8,
+          16,
+          3
+        ]
+      },
+      {
+        "_name": "Lira",
+        "_nickname": "da lua",
+        "_classId": 3,
+        "_level": 13,
+        "_hp": 412,
+        "_mp": 140,
+        "_tp": 63,
+        "_exp": {
+          "3": 17350
+        },
+        "_skills": [
+          3
+        ],
+        "_paramPlus": [
+          12,
+          0,
+          9,
+          18,
+          6,
+          15,
+          3,
+          12
+        ]
+      },
+      {
+        "_name": "Kaio",
+        "_nickname": "do bosque",
+        "_classId": 4,
+        "_level": 26,
+        "_hp": 816,
+        "_mp": 282,
+        "_tp": 70,
+        "_exp": {
+          "4": 68050
+        },
+        "_skills": [
+          4,
+          10
+        ],
+        "_paramPlus": [
+          14,
+          3,
+          13,
+          2,
+          12,
+          1,
+          11,
+          0
+        ]
+      },
+      {
+        "_name": "Milo",
+        "_nickname": "da alvorada",
+        "_classId": 5,
+        "_level": 12,
+        "_hp": 383,
+        "_mp": 127,
+        "_tp": 77,
+        "_exp": {
+          "5": 14850
+        },
+        "_skills": [
+          5,
+          11,
+          17
+        ],
+        "_paramPlus": [
+          16,
+          6,
+          17,
+          7,
+          18,
+          8,
+          19,
+          9
+        ]
+      },
+      {
+        "_name": "Maíra",
+        "_nickname": "das nuvens",
+        "_classId": 6,
+        "_level": 25,
+        "_hp": 787,
+        "_mp": 269,
+        "_tp": 84,
+        "_exp": {
+          "6": 62950
+        },
+        "_skills": [
+          6
+        ],
+        "_paramPlus": [
+          18,
+          9,
+          0,
+          12,
+          3,
+          15,
+          6,
+          18
+        ]
+      },
+      {
+        "_name": "Serena",
+        "_nickname": "das marés",
+        "_classId": 1,
+        "_level": 11,
+        "_hp": 354,
+        "_mp": 120,
+        "_tp": 91,
+        "_exp": {
+          "1": 12550
+        },
+        "_skills": [
+          1,
+          7
+        ],
+        "_paramPlus": [
+          14,
+          6,
+          19,
+          11,
+          3,
+          16,
+          8,
+          0
+        ]
+      },
+      {
+        "_name": "Bento",
+        "_nickname": "do vale",
+        "_classId": 2,
+        "_level": 24,
+        "_hp": 758,
+        "_mp": 262,
+        "_tp": 98,
+        "_exp": {
+          "2": 58050
+        },
+        "_skills": [
+          2,
+          8,
+          14
+        ],
+        "_paramPlus": [
+          16,
+          9,
+          2,
+          16,
+          9,
+          2,
+          16,
+          9
+        ]
+      },
+      {
+        "_name": "Luma",
+        "_nickname": "da lua",
+        "_classId": 3,
+        "_level": 10,
+        "_hp": 325,
+        "_mp": 107,
+        "_tp": 5,
+        "_exp": {
+          "3": 10450
+        },
+        "_skills": [
+          3
+        ],
+        "_paramPlus": [
+          18,
+          12,
+          6,
+          0,
+          15,
+          9,
+          3,
+          18
+        ]
+      },
+      {
+        "_name": "Caio",
+        "_nickname": "do bosque",
+        "_classId": 4,
+        "_level": 23,
+        "_hp": 729,
+        "_mp": 249,
+        "_tp": 12,
+        "_exp": {
+          "4": 53350
+        },
+        "_skills": [
+          4,
+          10
+        ],
+        "_paramPlus": [
+          20,
+          15,
+          10,
+          5,
+          0,
+          16,
+          11,
+          6
+        ]
+      },
+      {
+        "_name": "Jade",
+        "_nickname": "da alvorada",
+        "_classId": 5,
+        "_level": 9,
+        "_hp": 296,
+        "_mp": 94,
+        "_tp": 19,
+        "_exp": {
+          "5": 8550
+        },
+        "_skills": [
+          5,
+          11,
+          17
+        ],
+        "_paramPlus": [
+          1,
+          18,
+          14,
+          10,
+          6,
+          2,
+          19,
+          15
+        ]
+      },
+      {
+        "_name": "Dante",
+        "_nickname": "das nuvens",
+        "_classId": 6,
+        "_level": 22,
+        "_hp": 700,
+        "_mp": 236,
+        "_tp": 26,
+        "_exp": {
+          "6": 48850
+        },
+        "_skills": [
+          6
+        ],
+        "_paramPlus": [
+          3,
+          0,
+          18,
+          15,
+          12,
+          9,
+          6,
+          3
+        ]
+      },
+      {
+        "_name": "Aster",
+        "_nickname": "das marés",
+        "_classId": 1,
+        "_level": 8,
+        "_hp": 267,
+        "_mp": 87,
+        "_tp": 33,
+        "_exp": {
+          "1": 6850
+        },
+        "_skills": [
+          1,
+          7
+        ],
+        "_paramPlus": [
+          20,
+          18,
+          16,
+          14,
+          12,
+          10,
+          8,
+          6
+        ]
+      },
+      {
+        "_name": "Mel",
+        "_nickname": "do vale",
+        "_classId": 2,
+        "_level": 21,
+        "_hp": 671,
+        "_mp": 229,
+        "_tp": 40,
+        "_exp": {
+          "2": 44550
+        },
+        "_skills": [
+          2,
+          8,
+          14
+        ],
+        "_paramPlus": [
+          1,
+          0,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15
+        ]
+      },
+      {
+        "_name": "Eva",
+        "_nickname": "da lua",
+        "_classId": 3,
+        "_level": 7,
+        "_hp": 238,
+        "_mp": 74,
+        "_tp": 47,
+        "_exp": {
+          "3": 5350
+        },
+        "_skills": [
+          3
+        ],
+        "_paramPlus": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "_name": "Sol",
+        "_nickname": "do bosque",
+        "_classId": 4,
+        "_level": 20,
+        "_hp": 642,
+        "_mp": 216,
+        "_tp": 54,
+        "_exp": {
+          "4": 40450
+        },
+        "_skills": [
+          4,
+          10
+        ],
+        "_paramPlus": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "_name": "Akira",
+        "_nickname": "da alvorada",
+        "_classId": 5,
+        "_level": 6,
+        "_hp": 209,
+        "_mp": 61,
+        "_tp": 61,
+        "_exp": {
+          "5": 4050
+        },
+        "_skills": [
+          5,
+          11,
+          17
+        ],
+        "_paramPlus": [
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          0
+        ]
+      },
+      {
+        "_name": "Orion",
+        "_nickname": "das nuvens",
+        "_classId": 6,
+        "_level": 19,
+        "_hp": 613,
+        "_mp": 203,
+        "_tp": 68,
+        "_exp": {
+          "6": 36550
+        },
+        "_skills": [
+          6
+        ],
+        "_paramPlus": [
+          9,
+          12,
+          15,
+          18,
+          0,
+          3,
+          6,
+          9
+        ]
+      }
+    ]
+  },
+  "variables": {
+    "_data": [
+      null,
+      42,
+      21,
+      75,
+      6
+    ]
+  },
+  "switches": {
+    "_data": [
+      null,
+      false,
+      true,
+      false,
+      true
+    ]
+  }
+}

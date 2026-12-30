@@ -1,0 +1,16 @@
+MOSAICO 30 • O QUE FOI VERIFICADO
+
+Aplicativo compilado em Go 1.24.4 para Windows AMD64. O executável não foi aberto no Windows. Os testes da interface usaram Chromium em Linux, com o mesmo pacote de recursos. Todos os 426 arquivos extraídos do executável Windows foram comparados byte a byte por SHA-256 com os arquivos de origem.
+
+• 119 testes Node passaram, incluindo oito novos testes de integração e controle de carga. Os testes Go do servidor e do empacotador também passaram.
+• A fila real recebeu 525 TXT sintéticos. O ZIP dos resultados foi reaberto e cada texto foi conferido. A fila restaurou 525 resultados depois de recarregar a página e a busca encontrou o item correto.
+• O servidor conseguiu traduzir frases de teste reais em português e inglês pelo Google. Também houve consultas sem resposta no prazo. Não há garantia de que a internet participará de todo lote.
+• Testes com serviço simulado incluíram resposta parcial, HTTP 429, perda de conexão, resposta lenta, tradução nos dois sentidos e modo privado. A fila sob limitação concluiu TXT, JSON, CSV Unity, PDF com texto e digitalização, PNG, DOCX e XLSX. O teste conferiu o comando de jogo, variável, identificador, fórmula e célula numérica.
+• O caminho WebGL 2 foi testado por renderização em software com SwiftShader, além da alternativa em CPU. Não houve medição de uma GPU física do Windows.
+• O catálogo de vozes online, a atualização, o filtro PT-BR, a entonação e a falha de rede foram testados com vozes simuladas. A voz incluída Helena assumiu a leitura até o fim. Não houve avaliação auditiva das vozes reais oferecidas pelo navegador.
+
+MEDIÇÃO DE RÓTULOS
+Em cada versão, quatro lotes de 10.000 rótulos exclusivos no padrão Capítulo 00001 → Chapter 00001. O mesmo navegador, computador e opção de processamento no aparelho foram usados para as duas versões. O teste mediu apenas a chamada do motor de tradução, com modelos preparados e sem contar leitura ou exportação de arquivos. Todos os rótulos foram comparados com o resultado previsto.
+Versão 29 • [108, 119, 113, 131] ms. Mediana de 116 ms.
+Versão 30 • [17, 22, 28, 20] ms. Mediana de 21 ms.
+Razão entre as medianas de 5.5 vezes para esse padrão. O ganho vem de evitar consultas de banco de dados para termos já conhecidos. Esse resultado não estima a velocidade de tradução de livros, imagens ou frases de linguagem livre.

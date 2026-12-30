@@ -1,0 +1,271 @@
+LUNÁRIA 33   •   250 MUDANÇAS EM RELAÇÃO À VERSÃO 32
+
+A lista inclui funções, controles, correções e otimizações. As 24 artes contam como um conjunto. O aplicativo mantém o catálogo e os modelos da versão anterior.
+
+ATELIÊ DE RETRATOS
+
+001   As coleções Aurora e Eclipse trazem 24 retratos ilustrados.
+002   Os emblemas de emoji saíram da seleção de perfis.
+003   As fichas que usavam iniciais agora recebem imagens.
+004   O ateliê pode ser aberto antes de carregar um save.
+005   A prévia permite experimentar uma arte no exemplo integrado.
+006   O cabeçalho mostra até seis rostos clicáveis do elenco.
+007   Um contador mostra quantos personagens foram encontrados.
+008   Cada personagem reconhecido recebe uma arte ao abrir o save pela primeira vez.
+009   O sorteio inicial evita repetições para grupos com até 24 pessoas.
+010   Em grupos maiores, a distribuição inicial prioriza as artes menos usadas.
+011   O editor guarda as escolhas localmente por identificação do arquivo.
+012   Ao retomar, personagens recém-encontrados recebem as artes disponíveis.
+013   Os retratos ficam separados dos valores exportados para o jogo.
+014   Um aviso indica quando não há espaço para guardar escolhas.
+015   Alt + G abre o ateliê na aba de saves.
+016   O seletor de personagem mostra o identificador quando disponível.
+017   As setas ao lado do nome permitem percorrer as fichas.
+018   Page Up e Page Down alternam personagens no ateliê.
+019   A prévia ampliada mostra a ilustração antes da confirmação.
+020   Cada arte ganhou um nome e um título.
+021   A prévia mostra a coleção e o número da arte.
+022   A ficha reúne os atributos numéricos encontrados no save.
+023   A galeria aceita busca por descrição visual, como cabelo azul.
+024   A busca por arte combina várias palavras em qualquer ordem.
+025   A pesquisa encontra nomes com ou sem acentos.
+026   O filtro por estilo agrupa as artes em cinco temas.
+027   É possível abrir uma coleção de cada vez.
+028   Um filtro mostra somente as imagens disponíveis.
+029   Outro mostra as imagens atribuídas.
+030   Cada cartão informa quando uma arte está em uso.
+031   O cartão mostra o número de usos repetidos em equipes grandes.
+032   Ao apontar para uma arte em uso, é possível ver os nomes associados.
+033   A contagem de resultados acompanha os filtros.
+034   Um botão limpa busca, filtros e ordenação da galeria.
+035   As artes podem ser ordenadas alfabeticamente.
+036   O coração guarda uma lista local de favoritas.
+037   Uma aba reúne apenas as favoritas.
+038   A ordenação pode trazer as favoritas para o início da coleção.
+039   Surpreenda-me sugere uma das artes visíveis sem aplicá-la.
+040   As setas do teclado percorrem a grade de acordo com o número de colunas.
+041   Cada opção tem descrição acessível com nome e traços visuais.
+042   O botão de aplicar avisa quando a escolha envolve uma troca.
+043   Escolher um retrato já usado troca as duas artes disponíveis.
+044   O botão Sortear outro muda uma única ficha.
+045   O comando Sortear grupo refaz a distribuição coletiva.
+046   É possível fixar um retrato individualmente para mantê-lo no sorteio.
+047   O editor bloqueia a troca que desalojaria um retrato fixado.
+048   O cabeçalho conta quantas escolhas estão fixadas.
+049   Fixar todos protege a distribuição atual.
+050   Soltar todos libera o grupo para novos sorteios.
+051   O histórico visual permite desfazer até 25 etapas sem alterar o histórico dos dados.
+052   Refazer recupera as escolhas visuais desfeitas.
+053   Ctrl + Z e Ctrl + Y atuam sobre o ateliê quando um campo de texto não está ativo.
+054   A opção de restaurar recupera a distribuição da abertura do arquivo.
+055   O apelido local permite distinguir personagens com nomes iguais.
+056   A ficha admite uma anotação local de até 480 caracteres.
+057   Cada ficha pode ter uma de cinco cores de moldura.
+058   Uma imagem PNG, JPEG ou WebP pode substituir o retrato durante a sessão.
+059   A importação de fotos verifica tipo, tamanho, decodificação e quantidade de pixels.
+060   O sorteio de grupo preserva fotos pessoais da sessão.
+061   Remover foto recupera o retrato associado.
+062   Quando disponível, a opção Do jogo volta à folha de rostos importada.
+063   As imagens temporárias são liberadas ao trocar de save.
+064   O botão Baixar retrato gera um PNG individual de 360 × 360 pixels.
+065   Pôster do grupo cria uma composição em PNG com nomes ou apelidos e as artes da coleção.
+066   Para elencos maiores, o pôster corresponde ao bloco de 24 do personagem selecionado.
+067   Exportar escolhas guarda as opções, apelidos, molduras e notas em JSON.
+068   A importação pede confirmação com o número de identificadores em comum.
+069   O importador ignora identificadores ausentes e artes inválidas.
+070   A grade se adapta a janelas estreitas e mantém os controles de seleção.
+071   O carregamento das miniaturas pode aguardar a exibição da área de saves.
+072   A pasta Retratos inclui os 24 PNGs individuais para usar fora do aplicativo.
+073   O novo exemplo Elenco_24 permite testar todos os retratos com personagens fictícios.
+
+PERSONAGENS E EDIÇÃO DE SAVES
+
+074   Os cartões da equipe mostram os retratos do ateliê.
+075   A lista de personagens e a ficha ampliada acompanham as trocas de imagem.
+076   Um clique no rosto grande abre o ateliê na ficha correta.
+077   O ateliê tem um atalho para editar os dados do personagem escolhido.
+078   O editor procura grupos de personagens em objetos JSON.
+079   Listas de personagens com nomes iguais preservam chaves individuais.
+080   Dicionários de afinidade podem produzir fichas a partir dos nomes encontrados.
+081   A identificação aceita nomes de campos em português e inglês.
+082   O reconhecimento de Ren’Py associa nomes a caminhos de dicionário.
+083   Variáveis com o nome antes do atributo, como luca_trust, podem ser agrupadas.
+084   Variáveis com o atributo antes do nome, como affection_nina, também podem ser agrupadas.
+085   O agrupamento ignora chaves técnicas comuns e restringe a profundidade da busca.
+086   O painel de dados avançados mostra atalhos ilustrados dos primeiros personagens reconhecidos.
+087   O seletor de dados avançados alcança o elenco completo.
+088   O filtro de personagem mostra os campos correspondentes à ficha selecionada.
+089   O comando de exibir todos recupera os demais campos do save.
+090   A busca de personagens de RPG Maker encontra nomes e apelidos do jogo.
+091   O mesmo campo procura apelidos locais do ateliê.
+092   É possível pesquisar por número do personagem usando # e o ID.
+093   A consulta por classe aceita termos como classe 2.
+094   Só equipe filtra os integrantes da formação salva.
+095   A lista pode ser ordenada por nome.
+096   A ordem de maior nível destaca os personagens mais avançados.
+097   A ordem por HP permite localizar os valores mais altos ou mais baixos.
+098   A ordenação por MP mostra primeiro quem tem mais pontos de magia.
+099   O editor mostra a quantidade filtrada em relação ao total.
+100   A pesquisa atualiza a lista sem reconstruir a ficha em edição.
+101   A lista inicial de RPG Maker desenha no máximo 72 fichas por bloco.
+102   Mostrar mais acrescenta outro bloco sem descartar os resultados anteriores.
+103   A busca continua abrangendo os personagens que ainda não apareceram na tela.
+104   O painel Comparar coloca duas fichas de RPG Maker lado a lado.
+105   Os seletores independentes permitem escolher os dois lados da comparação.
+106   Inverter lados muda o sentido da comparação.
+107   Só diferenças esconde os atributos iguais.
+108   A comparação organiza nível, classe, HP, MP e TP em linhas paralelas.
+109   A tabela calcula a experiência da classe e a quantidade de habilidades disponíveis.
+110   O painel separa os oito bônus de atributos gravados no save.
+111   As barras indicam a proporção entre valores dos dois personagens.
+112   A coluna de diferença mostra o sinal e o valor da variação numérica.
+113   O relatório comparativo pode ser baixado em texto.
+114   Os campos numéricos da ficha ganharam botões de ajuste unitário.
+115   Segurar Shift ajusta de dez em dez.
+116   Voltar recupera o último valor aplicado de um campo numérico.
+117   As entradas modificadas ficam destacadas.
+118   Uma prévia mostra o valor de antes e a edição proposta.
+119   O contador de pendências acompanha a digitação.
+120   Descartar rascunho desfaz em conjunto o que ainda não foi aplicado.
+121   Voltar ao original prepara um rascunho com os dados da abertura.
+122   Ctrl + Enter envia a ficha para a validação normal do editor.
+
+ORGANIZAÇÃO E DESEMPENHO DA FILA
+
+123   O painel Organizar a fila agrupa filtros e ações por lote.
+124   Um resumo indica filtros ativos mesmo com o painel fechado.
+125   As opções de extensão são montadas a partir dos arquivos da fila.
+126   A busca de subpastas permite isolar um diretório do projeto.
+127   O filtro de tamanho separa arquivos vazios e quatro faixas de peso.
+128   Um filtro localiza arquivos com o mesmo nome.
+129   É possível isolar itens prontos para iniciar ou retomar.
+130   O destino da tradução pode ser filtrado por português ou inglês.
+131   Arquivos com saída parcial têm uma visualização própria.
+132   A ordem alfabética crescente ou decrescente respeita números nos nomes.
+133   A lista pode começar pelos arquivos maiores ou menores.
+134   A ordenação por inclusão destaca os itens recentes.
+135   O menor progresso pode ir para o topo da fila.
+136   As pendências podem ser exibidas primeiro.
+137   A ordem visual preserva a ordem de processamento.
+138   A fila mostra o peso total da seleção.
+139   Os contadores separam textos, imagens e documentos dos resultados.
+140   O painel identifica o maior arquivo da seleção.
+141   A contagem de pendências acompanha os filtros.
+142   A conferência de duplicados separa candidatos por tamanho antes de ler os dados.
+143   Arquivos candidatos de até 64 MiB são comparados por SHA-256 no aparelho.
+144   A conferência reutiliza resultados anteriores do mesmo arquivo na sessão.
+145   O botão de interromper permite parar a conferência entre arquivos.
+146   O relatório mostra quantas cópias foram encontradas e o espaço que ocupam.
+147   A conferência indica quantos candidatos foram ignorados.
+148   O filtro de conteúdo repetido mostra os grupos identificados.
+149   A visão de primeiros exemplares omite cópias comprovadas sem excluir arquivos.
+150   Iniciar filtrados processa todos os resultados elegíveis, inclusive de outras páginas.
+151   ZIP dos filtrados reúne as saídas prontas da seleção.
+152   Os dois comandos mostram quantos arquivos estão aptos para a ação.
+153   A lista de nomes e caminhos pode ser baixada em TXT.
+154   O relatório JSON reúne estado, tamanho, destino, progresso, pendências e nome da saída.
+155   A primeira e a última página ganharam acesso direto.
+156   Um campo numérico permite pular para uma página da fila.
+157   Limpar filtros reinicia em conjunto a pesquisa e os filtros avançados.
+158   A fila reutiliza os nomes de arquivo e os caminhos já normalizados.
+159   O painel fechado sem filtros evita os cálculos extras de estatísticas.
+
+REVISÃO DE FOTOS
+
+160   O editor de imagens ganhou o painel Revisar e corrigir.
+161   O resumo mostra quantas regiões estão ativas sobre o total.
+162   A busca percorre o texto original e o traduzido de uma vez.
+163   A busca de regiões tolera diferenças de acento e caixa.
+164   Um filtro reúne resultados do OCR com confiança abaixo de 60%.
+165   As áreas sem tradução podem ser isoladas.
+166   O filtro Texto sem mudança destaca traduções que coincidem com o original normalizado.
+167   A revisão pode mostrar somente áreas ativas ou somente as preservadas no original.
+168   Regiões marcadas à mão têm um filtro próprio.
+169   Anterior e Próxima percorrem as ocorrências do filtro.
+170   Enter e Shift + Enter navegam pelas ocorrências no campo de busca.
+171   O indicador mostra a posição do trecho entre os resultados.
+172   O painel informa as dimensões da região em pixels.
+173   Um contador mostra o comprimento da tradução selecionada.
+174   O texto da área pode ser convertido para maiúsculas ou minúsculas.
+175   Unir linhas corrige quebras e espaços repetidos.
+176   Usar original copia o texto reconhecido para a tradução.
+177   Restaurar área recupera o conteúdo e o estilo do início da edição.
+178   A paleta oferece seis cores rápidas para o texto.
+179   A substituição literal alcança várias áreas filtradas ao mesmo tempo.
+180   A prévia informa o número de ocorrências e quantas áreas serão modificadas.
+181   Uma amostra mostra a primeira frase após a substituição.
+182   As trocas em lote ignoram áreas marcadas para manter o original.
+183   Uma proteção impede substituições que produziriam texto excessivo.
+184   As correções do painel têm até 15 etapas de desfazer.
+185   Refazer recupera as correções desfeitas durante a edição.
+186   A exportação de áreas em JSON reúne posições, textos e estilos.
+
+LEITOR E CONCENTRAÇÃO
+
+187   Sessão e metas reúne mapa, foco e estatísticas de leitura.
+188   O botão Metas abre o painel também em tela cheia.
+189   O mapa indica a página atual por um contorno.
+190   O registro distingue páginas abertas de páginas marcadas como lidas.
+191   A fila de revisão permite separar páginas para rever depois.
+192   O mapa exibe no máximo 60 posições por vez.
+193   É possível voltar direto ao bloco da página atual.
+194   Um clique no mapa abre a página escolhida.
+195   Os filtros mostram páginas abertas, lidas, pendentes ou nunca abertas.
+196   A seleção de revisão tem filtro próprio.
+197   Cada posição do mapa informa o estado por texto acessível.
+198   O botão Próxima não lida retoma a busca no começo quando necessário.
+199   É possível marcar e desmarcar a página individualmente.
+200   A marcação por intervalo alcança várias páginas em uma ação.
+201   O leitor valida os limites do intervalo antes de aplicá-lo.
+202   O histórico permite desfazer até 20 operações de marcação de leitura.
+203   A marcação automática opcional conta 30 segundos de exibição da página ativa.
+204   A contagem automática pausa com a aba oculta ou uma janela de diálogo aberta.
+205   O progresso fica separado por livro neste navegador.
+206   A exportação de progresso em JSON lista páginas abertas, lidas e de revisão.
+207   O cronômetro da sessão pode ser iniciado, pausado e retomado.
+208   O tempo de leitura para de somar ao ocultar a aba ou trocar de ferramenta.
+209   A barra do leitor mostra o tempo enquanto a contagem está ativa.
+210   A meta diária aceita de 1 a 600 minutos.
+211   O total diário combina sessões de livros diferentes.
+212   Uma barra mostra o avanço até a meta.
+213   O painel calcula quanto tempo falta e sinaliza a conclusão da meta.
+214   A estimativa de páginas por hora usa as marcações feitas com o cronômetro ativo.
+215   O painel semanal compara sete dias de leitura.
+216   A semana pode ser baixada em TXT.
+217   É possível zerar o cronômetro da sessão preservando o total do dia.
+218   A régua destaca uma faixa horizontal da página.
+219   A tecla R alterna a régua de leitura.
+220   A faixa pode acompanhar o movimento do ponteiro.
+221   A régua recalcula sua posição ao redimensionar a janela e ao entrar em tela cheia.
+222   Alt + seta para cima ou para baixo ajusta a posição da faixa.
+223   O seletor oferece quatro cores de destaque.
+224   A altura da régua é ajustável de 22 a 220 pixels.
+225   O escurecimento ao redor da faixa tem intensidade regulável.
+226   A página pode receber tonalidade sépia, cinza, negativa ou quente.
+227   Há controles independentes de brilho e contraste.
+228   O texto corrido permite ajustar o espaço entre letras.
+229   O espaço entre palavras pode ser regulado separadamente.
+230   As preferências de concentração ficam guardadas no navegador.
+231   O comando de restauração recupera a aparência inicial sem alterar o livro.
+
+RÁDIO E PLAYLISTS
+
+232   Montar playlist mostra a quantidade de músicas na fila e sua duração estimada.
+233   A lista mostra o andamento em bpm quando conhecido.
+234   O filtro de andamento distingue músicas calmas, moderadas e vivas.
+235   O filtro de duração separa músicas curtas, médias e longas.
+236   É possível ocultar as últimas 50 músicas do histórico.
+237   Outro filtro oculta faixas já enfileiradas.
+238   Enfileirar página adiciona a página atual dos resultados.
+239   Sortear 10 escolhe até dez faixas dos resultados disponíveis.
+240   A inclusão em grupo pula a faixa atual e evita duplicações da fila.
+241   Os controles da fila permitem subir ou descer uma faixa.
+242   Desfazer fila recupera a ordem anterior à última alteração compatível.
+243   Localizar atual volta à página do catálogo da música selecionada.
+244   Exportar playlist guarda a fila e as favoritas em JSON.
+245   A importação mescla as escolhas com a fila e as favoritas existentes.
+246   O importador aceita apenas identificadores pertencentes ao catálogo.
+247   O temporizador pode parar a música ao fim da faixa.
+248   Três botões de volume rápido facilitam alternar entre leitura e música.
+249   Alt + seta para cima ou para baixo ajusta o volume de cinco em cinco no rádio.
+250   Os filtros de histórico e fila consultam conjuntos de identificadores em memória.

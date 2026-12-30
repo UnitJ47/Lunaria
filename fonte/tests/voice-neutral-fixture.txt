@@ -1,0 +1,10 @@
+---------0
+Welcome back! The sun is shining.
+---------1
+S_INN|61|225
+---------2
+if(s[200])Open the chest
+---------3
+\n<\n[1]>Hello, \V[3]!
+---------4
+<SG説明: String Pants (Blue)>

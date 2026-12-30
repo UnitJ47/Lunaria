@@ -1,0 +1,12 @@
+MOSAICO STUDIO 29 • Verificação da versão para Windows x64
+
+O executável foi compilado para Windows AMD64 com Go 1.24.4. O teste de execução usou o servidor equivalente em Linux e Chromium, com o mesmo pacote de recursos. Não houve execução nativa no Windows. A leitura do pacote dentro do executável Windows conferiu o conteúdo de 423 arquivos com o material de origem.
+
+• 111 testes Node aprovados, incluindo isolamento da tradução e do cache por direção, glossário, repetições simultâneas, rótulos numerados e colunas Unity. Veja TESTES_Node.txt.
+• Testes Go do servidor e do pacote aprovados.
+• Teste de interface com acesso externo e serviço remoto de tradução bloqueados. Tradução de texto colado em ambos os sentidos, troca de idioma, recarga da tela, retenção das preferências e uso de glossários diferentes.
+• Lote sintético com sete arquivos. Conferência de TXT com CRLF, D_TEXT e \V[12], JSON com chaves e variável {name}, PDF rápido com duas páginas, CSV Unity com uma célula preenchida e outra vazia, PNG com OCR, DOCX e XLSX com fórmula e célula numérica.
+• Teste adicional de PDF Visual com uma página digitalizada e outra de texto. Conferência da imagem renderizada e do texto selecionável nas duas páginas. Em paralelo, comparação exata das 10.000 linhas de um TXT, de Capítulo 00000 até Capítulo 09999, com Chapter e o mesmo número. Esse teste usa o tratamento específico de rótulos, sem medir o desempenho em prosa livre.
+• A imagem PNG exportada foi inspecionada. O texto em inglês ficou legível e a resolução original foi preservada.
+
+A precisão de OCR e da tradução varia com a qualidade da imagem, idioma e contexto. Não houve ensaio de todos os formatos ou jogos, nem medição de uma aceleração universal.

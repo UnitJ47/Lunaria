@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'../public'),core=require('../public/engine.js'),turbo=require('../public/turbo.js');
+let localCalls=[],remoteCalls=[],hangStream=false;
+const context={navigator:{hardwareConcurrency:4,deviceMemory:4},URL,location:{href:'http://localhost/'},window:{},crypto:{subtle:{digest:async()=>new Uint8Array(32).buffer}},AbortSignal,TextDecoderStream,Response,ReadableStream,TextEncoder,Map,Set,Promise,Date,Uint8Array,GuardatextoCore:core,GuardatextoTurbo:turbo,
+setTimeout:(fn,ms)=>{const t=setTimeout(fn,ms);if(ms>5000)t.unref();return t;},clearTimeout,
+fetch:async(url,opts)=>{if(url==='/models/registry.json')return {json:async()=>({en:{model:{url:'/model',hash:'0'.repeat(64)}}})};if(url==='/api/translate-stream'){const req=JSON.parse(opts.body);remoteCalls.push(req);if(hangStream){return new Response(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode(req.texts.map((t,index)=>JSON.stringify({type:'result',index,result:{text:'Tradução pronta'}})).join('\n')+'\n'));}}));}return new Response(req.texts.map((t,index)=>JSON.stringify({type:'result',index,result:{error:'provedor indisponível'}})).join('\n')+'\n');}return {ok:true,arrayBuffer:async()=>new ArrayBuffer(4)};},
+NexoDB:{readMemory:async()=>new Map(),writeMemory:async()=>{}},Worker:class{postMessage({id,args}){localCalls.push(...args[1]);setTimeout(()=>this.onmessage({data:{id,result:args[1].map(t=>t.includes('Unrecoverable')?'':t==='Mysterious traveler'?'Viajante misterioso':t==='Hello world'?'Olá,\n mundo':'Traduzido '+t)}}),1);}terminate(){}}};
+vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'translator.js'),'utf8')+'\nthis.engine=TranslatorEngine;',context);
+async function render(name,source,missing){const ctx=vm.createContext({Blob,TextDecoder,TextEncoder,Uint8Array,Map,Set,console});ctx.self=ctx;ctx.importScripts=(...files)=>files.forEach(f=>vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx));vm.runInContext(fs.readFileSync(path.join(root,'plan-worker.js'),'utf8')+'\nthis.openPlan=open;this.renderPlan=render;',ctx);
+ const file=new Blob([source]);file.name=name;const {texts}=await ctx.openPlan({file,settings:{lang:'en',tokens:[],accent:'keep'}});const entries=texts.filter(t=>t!==missing).map(t=>[t,'Traduzido '+t]);assert.ok(texts.includes(missing));assert.throws(()=>ctx.renderPlan(entries,false),/Falta um trecho/);const partial=await ctx.renderPlan(entries,true).blob.text();return partial;}
+(async()=>{
+ const texts=Array.from({length:998},(_,i)=>'Hello traveler '+i).concat(['Hello world','Mysterious traveler']);
+ assert.equal(context.engine.guess('Mysterious traveler'),'auto');
+ const out=await context.engine.translate(texts,'auto',()=>{},{offline:true});assert.equal(out.size,1000);assert.equal(out.get('Mysterious traveler'),'Viajante misterioso');assert.equal(out.get('Hello world'),'Olá, mundo');assert.equal(remoteCalls.length,0);console.log('1000/1000 with unknown English tail and wrapped response, offline (simulated).');
+ const bad='Unrecoverable';let err;try{await context.engine.translate(['Hello world',bad],'en',()=>{},{offline:true});}catch(e){err=e;}
+ assert.equal(err.partial.size,1);assert.equal(err.pending.length,1);assert.equal(err.pending[0].text,bad);assert.match(err.pending[0].reasons.join(' '),/Resposta vazia/);
+ let job={kind:'text',done:999};Object.assign(job,turbo.nextRetry(job,0));assert.equal(job.status,'wait');Object.assign(job,turbo.nextRetry(job,0));assert.equal(job.status,'error');assert.equal(job.bestDone,999);
+ const txt='D_TEXT Hello world\r\nUnrecoverable\r\n<SG説明: String Pants (Blue)>\r\n';const t=await render('test.txt',txt,bad);assert.equal(t,'D_TEXT Traduzido Hello world\r\nUnrecoverable\r\n<SG説明: String Pants (Blue)>\r\n');
+ const j=await render('test.json','{"dialogue":"Hello world", "other":"Unrecoverable", "flag":true, "count":5}',bad);assert.equal(j,'{"dialogue":"Traduzido Hello world", "other":"Unrecoverable", "flag":true, "count":5}');
+ console.log('Permanent failure: bounded retries, exact diagnostic, actual TXT/JSON plan-worker export and structural checks passed.');
+ hangStream=true;const ended=await Promise.race([context.engine.translate(['Een nieuw voorbeeld'],'nl',()=>{}),new Promise((_,r)=>setTimeout(()=>r(Error('Stream held open')),1000))]);assert.equal(ended.get('Een nieuw voorbeeld'),'Tradução pronta');console.log('Completed remote response does not wait for stream closure.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

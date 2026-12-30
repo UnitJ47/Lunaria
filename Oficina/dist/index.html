@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mosaico 22 · Oficina de saves</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:5vh 5vw;max-width:1220px;background:#101825;color:#e6effb;font:16px/1.5 system-ui}header{color:#76decf;letter-spacing:.16em;font-weight:700;font-size:13px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;margin:.15em 0}p,small{color:#bccbdd}input,textarea,select,button,::file-selector-button{background:#1f3046;border:1px solid #42536b;color:inherit;padding:10px;border-radius:9px;font:inherit}button,::file-selector-button{cursor:pointer}button:hover{border-color:#82e7d7}button:disabled{opacity:.5}#of-export,::file-selector-button{background:#83e4cf;color:#122d32;font-weight:700}#of-file{width:100%;padding:18px;border:1px dashed #79b5b3}section{position:sticky;top:0;background:#101825;padding:8px 0}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:9px 0}#of-search{flex:1}#of-grid label{display:grid;grid-template-columns:1.2fr 1fr auto;gap:14px;padding:10px 4px;align-items:center;border-bottom:1px solid #26394c;overflow-wrap:anywhere}textarea{min-width:0;resize:vertical}#of-grid .edited{color:#87e9ca;background:#143337}#of-grid small{display:block}#of-number{width:120px}@media(max-width:650px){section{position:static}#of-grid label{grid-template-columns:1fr}}
+
+body{--accent:#88e5d5;background:radial-gradient(ellipse at 20% 0%,#223450,transparent 65%),#101825;min-height:100vh}
+body[data-mode=ren]{--accent:#ffc6e0;background:radial-gradient(ellipse at 0 0,#482442,transparent 70%),#18152b}
+body[data-mode=db]{--accent:#abd5ff}
+body[data-mode=flash]{--accent:#ffd597}
+body[data-mode=rpg]{--accent:#ffe2a4}
+body[data-mode=packed]{--accent:#cdbbff}
+header,h1,#of-grid .edited{color:var(--accent)}
+#of-export,::file-selector-button{background:var(--accent)}
+#of-grid label{border-radius:10px;padding:13px}
+#of-grid label:hover{background:#ffffff0d}
+body[data-mode=db] #of-grid label:nth-child(even){background:#212f47}
+body[data-mode=db] #of-grid span{font:14px monospace}
+@media(min-width:900px){body:is([data-mode=ren],[data-mode=rpg],[data-mode=flash]) #of-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}body:is([data-mode=ren],[data-mode=rpg],[data-mode=flash]) #of-grid label{grid-template-columns:minmax(0,1fr) auto;background:#ffffff09;border:1px solid #ffffff18}body:is([data-mode=ren],[data-mode=rpg],[data-mode=flash]) #of-grid span{grid-column:1/-1}body #of-grid label.edited{box-shadow:inset 3px 0 var(--accent)}}
+</style>
+<header>MOSAICO &nbsp; / &nbsp; STUDIO 22</header><h1>Oficina de saves</h1>
+<p>Trabalhe em uma cópia. Feche o jogo antes de abrir o arquivo. Alterar um save de Ren’Py pode invalidar a assinatura.</p>
+<input type="file" id="of-file" aria-label="Abrir save"><p id="of-status" role="status">RPG Maker MV e MZ · Ren’Py · SQLite · Flash SOL · JSON · GZip · INI · até 32 MiB</p>
+<div hidden id="of-tools"><section>
+<div class="tools"><input id="of-search" type="search" placeholder="Buscar nome ou valor">
+<select id="of-group"><option value="">Todos os campos</option><option value="gold|money|cash|coin|saldo|dinheiro|yen">Dinheiro</option><option value="items|weapons|armors|inventory|itens">Inventário</option><option value="actors|level|exp|hp|mp|skill|health|mana">Personagens</option><option value="variables|switches|store[.]">Variáveis</option><option value="love|trust|affection|friend|amizade|amor">Relações</option></select>
+<label><input id="of-changed" type="checkbox"> Só alterações</label><button id="of-reset">Desfazer tudo</button><span id="of-count"></span><button id="of-export">Baixar cópia</button></div>
+<div class="tools"><select id="of-operation"><option value="add">Somar</option><option value="mul">Multiplicar</option><option value="set">Definir</option></select><input type="number" id="of-number" placeholder="Valor"><button id="of-apply">Aplicar aos números filtrados</button><button id="of-undo">Desfazer lote</button></div>
+<div class="tools"><button id="of-prev">Anterior</button><span id="of-page"></span><button id="of-next">Próxima</button></div></section><div id="of-grid"></div></div>
+<script src="save-core.js"></script><script src="oficina.js"></script></html>

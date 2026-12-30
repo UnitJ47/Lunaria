@@ -1,0 +1,10 @@
+Mozilla Firefox Translations • MPL 2.0
+Tesseract tessdata_fast • Apache 2.0
+es-lex https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/54c5d8e2-3900-4a31-860e-8a18f7d028b5.bin SHA-256 f11a2c23ef85ab1fee1c412b908d69bc20d66fd59faa8f7da5a5f0347eddf969
+es-vocab https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/cab5e093-7b55-47ea-a247-9747cc0109e3.spm SHA-256 909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845
+es-model https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/9ee26e91-9b52-44ba-8d30-c0230dd587b2.bin SHA-256 4b6b7f451094aaa447d012658af158ffc708fc8842dde2f871a58404f5457fe0
+ru-model https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/b7dbeaa4-6524-424f-8c0b-7784e2b209e5.bin SHA-256 3b6a0305e3d232fadd54f5a765365b7b96ad6d8f2e818cba594b02fbd8fadb3d
+ru-lex https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/cc7768c2-ff5f-4dc6-a7c8-82088e36a378.bin SHA-256 e6667e22f5f86be4872e3768b7184727f5dd8c9f2ccfb0639baabcb1176f5d11
+ru-vocab https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/f450af1b-d1d6-49e4-a7a9-c2e325d80933.spm SHA-256 aaf9a325c0a988c507d0312cb6ba1a02bac7a370bcd879aedee626a40bfbda78
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/spa.traineddata SHA-256 6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/rus.traineddata SHA-256 e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225

@@ -1,0 +1,31 @@
+LUNÁRIA 32    •    NOTAS DOS TESTES
+19 de dezembro de 2026
+
+ONDE FOI TESTADO
+Usei Chromium 131 em Linux com o servidor da Lunária e os recursos empacotados. Compilei o executável no formato PE32+ x86-64 para Windows e conferi os recursos incorporados. Não executei o programa em um computador com Windows nem conferi o áudio em alto-falantes físicos. O navegador, os drivers, as permissões, a conexão e o hardware podem mudar a experiência.
+
+VELOCIDADE
+Uma imagem de teste de 1.640 × 1.120 pixels continha nove linhas escuras sobre fundo branco. Alternei, no mesmo navegador, a preparação da versão 31, o perfil Inteligente da 32 e o perfil Rápido da 32. Descartei três aquecimentos por perfil e usei a mediana de 12 preparações por perfil. Os tempos incluem a decodificação e a preparação da imagem para o reconhecedor. A tradução, o reconhecimento do conteúdo e o redesenho ficam fora desse intervalo.
+
+  Versão 31                      64,39 ms
+  Versão 32 • Inteligente         51,24 ms    cerca de 20% menos tempo
+  Versão 32 • Rápido              26,72 ms    cerca de 59% menos tempo
+
+Na comparação de bytes, o perfil Inteligente produziu a mesma imagem de entrada do reconhecedor que a versão 31 nessa amostra. O perfil Rápido reduz a resolução e pode perder letras pequenas. A tentativa detalhada de recuperação aumenta o tempo se o primeiro resultado for fraco.
+
+Em outra verificação medi cinco rodadas de consultas repetidas com o conteúdo já na memória. A mediana de 1.000 consultas de análise de uma mesma página de PDF passou de 16,2 ms para 0,6 ms. A mediana de 120 consultas de reconhecimento sobre o mesmo objeto de imagem já processado passou de 103,21 ms para 20,53 ms. A primeira leitura de uma nova página ou imagem não tem esse benefício. Não há garantia de uma aceleração fixa em todas as tarefas.
+
+TRADUTOR
+• Um lote local de teste com 120 TXT curtos, um JSON e um PDF de três páginas gerou 122 arquivos com os nomes esperados. O ZIP de saída passou na leitura e na verificação de integridade. Conferi a tradução, o número particular de cada TXT, os dados numéricos, booleanos e nulos do JSON e a quantidade de páginas do PDF. Muitas frases se repetiam e podiam ser reutilizadas.
+• Fotos sintéticas em inglês com texto pequeno, fundo escuro, iluminação irregular e fundo branco. Foram reconhecidas três frases nos quatro exemplos. Na imagem sombreada, “is” saiu como “Is”. A imagem de teste do fluxo completo, com 1.050 × 450 pixels, teve três regiões traduzidas para português e redesenhadas. Também testei o reconhecimento de uma região selecionada e os ajustes de estilo. Os testes não medem a precisão em todas as línguas, manuscritos, mangás, fontes ou fotos reais.
+
+LEITOR E SOM
+• Verifiquei a exibição de um PDF de sete páginas nos grupos 1–2, 3–4, 5–6 e 7. Voltei uma dupla, isolei a capa, inverti os lados para leitura de mangá e abri a tela cheia. Também conferi a exibição de duas páginas de TXT, o atalho de fim do livro, a escolha por clique e o retorno à página salva na biblioteca.
+• No navegador, confirmei a geração do áudio das três opções de papel e a ativação na virada. Com movimento reduzido, o leitor deixou de criar a animação.
+• O catálogo inclui 1.115 títulos distintos em 21 gêneros. Testei a transmissão de Carefree e A Very Brady Special, de Kevin MacLeod. Passei de uma aba a outra com a faixa tocando, testei favoritos, pesquisa, filtro, fila, mudo e o estado de narração. Com a redução ativa, o volume indicado mudou de 18% para 4%. Não testei individualmente todas as faixas. A disponibilidade depende da origem e da conexão.
+
+INTERFACE, TESTES E PACOTE
+• Verifiquei as três abas em larguras de 400, 800, 1.024 e 1.360 pixels. Abri o exemplo do editor de saves, alterei a quantidade de linhas, naveguei pela tabela e limpei a busca. Os testes de interface não certificam a compatibilidade de todos os saves com os jogos.
+• 139 testes Node passaram, incluindo combinações de 1 a 101 páginas, sobreposição de áreas de texto, busca e estatísticas de uma fila sintética de 150 mil registros em memória. Essa última verificação só calcula os totais da fila.
+• Os testes Go do servidor e do pacote de recursos passaram. Cobrem, entre outros casos, o catálogo, identificadores inválidos e pedidos malformados de partes de áudio.
+• Extraí novamente os 438 recursos do executável de Windows e comparei os hashes SHA-256 com os arquivos usados na montagem. A soma do executável está em SHA256.txt. O código-fonte e os testes automatizados ficam em fonte.

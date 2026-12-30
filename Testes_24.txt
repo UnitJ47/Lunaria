@@ -1,0 +1,54 @@
+Mosaico 24 • comparação com 23
+Node, tests/speed24.cjs, 3 processos com 4 rodadas cada por formato, 24.000 falas e 160 distintas. Mediana da preparação e remontagem com tradução simulada e saída verificada integralmente. Não mede inferência ou rede. Resultados variam por máquina e conteúdo.
+TXT 56,5 → 36,5 ms. JSON 483 → 156,5 ms.
+105 testes Node passaram. Go passou no servidor e pacote. Blocos de 425 recursos conferidos por CRC e SHA-256.
+Chromium em Linux sem acesso a serviços externos. Testes com PDFs sintéticos de 3 páginas repetidas, inglês, espanhol, russo e digitalizações em espanhol e russo. Conferidos também TXT e JSON. Não foi medido um índice geral de precisão. O executável Windows foi compilado sem teste em Windows.
+Rodadas em ms por versão, formato, índice, preparação, total
+23 txt 0 25 64
+23 txt 1 18 59
+23 txt 2 11 85
+23 txt 3 19 94
+23 json 0 401 565
+23 json 1 482 607
+23 json 2 326 443
+23 json 3 385 501
+23 txt 0 21 58
+23 txt 1 17 54
+23 txt 2 10 44
+23 txt 3 13 47
+23 json 0 357 485
+23 json 1 375 508
+23 json 2 340 467
+23 json 3 329 446
+23 txt 0 23 62
+23 txt 1 16 53
+23 txt 2 19 55
+23 txt 3 11 47
+23 json 0 371 507
+23 json 1 360 481
+23 json 2 350 470
+23 json 3 328 441
+24 txt 0 21 41
+24 txt 1 18 38
+24 txt 2 12 30
+24 txt 3 9 27
+24 json 0 89 153
+24 json 1 84 162
+24 json 2 80 155
+24 json 3 80 145
+24 txt 0 24 46
+24 txt 1 19 38
+24 txt 2 15 31
+24 txt 3 13 27
+24 json 0 101 163
+24 json 1 87 241
+24 json 2 94 148
+24 json 3 86 146
+24 txt 0 26 50
+24 txt 1 22 43
+24 txt 2 16 35
+24 txt 3 9 26
+24 json 0 96 165
+24 json 1 87 158
+24 json 2 82 158
+24 json 3 83 149

@@ -1,0 +1,4 @@
+---------0
+Welcome back
+D_TEXT Day
+<SG説明: String Pants (Blue)

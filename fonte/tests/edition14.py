@@ -1,0 +1,56 @@
+"""Run with the app serving on port 4173 and the supplied CBZ as first argument."""
+import os,sys,time,glob
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/tmp/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
+ p=b.new_page(viewport={'width':1440,'height':900});p.set_default_timeout(45000)
+ errs=[];bad=[];external=[]
+ p.on('pageerror',lambda e:errs.append(str(e)[:200]))
+ p.on('response',lambda r:bad.append([r.status,r.url]) if r.status>=400 else None)
+ p.on('request',lambda r:external.append(r.url[:80]) if r.url.startswith('http') and '127.0.0.1' not in r.url else None)
+ try:
+  p.goto('http://127.0.0.1:4173/')
+  p.click('#tab-reader')
+  print('voices',p.locator('#voice-select option[value^="local:"]').count(),p.locator('#voice-select').input_value(),p.evaluate('crossOriginIsolated'))
+  p.set_input_files('#comicpdf',sys.argv[1] if len(sys.argv)>1 else glob.glob('upload/*cbz')[0])
+  p.wait_for_function("document.querySelector('#comic-progress').value>=1")
+  t=time.time();p.click('#comic-scan')
+  p.wait_for_function("document.querySelector('#comic-progress').value===51")
+  count=p.inner_text('#hq-count');print(count,'seconds',round(time.time()-t,2))
+  assert '320 balões' in count and '178 caixas' in count
+  p.evaluate("""()=>{const el=document.getElementById('bookpage');el.value='5';el.onchange()}""")
+  p.wait_for_function("document.getElementById('viewpage').value==='5'&&!document.getElementById('comic-review-open').disabled")
+  p.click('#comic-review-open')
+  p.wait_for_function("document.getElementById('comic-review-image').naturalWidth>0")
+  print('rows',p.locator('.vision-row').count(),p.locator('.hq-inspect').count())
+  assert p.locator('.vision-row').count()==23
+  p.locator('.hq-inspect summary').first.click()
+  p.locator('.hq-letters button').first.click()
+  assert p.locator('.hq-inspect canvas').first.evaluate('e=>e.width>0')
+  print('first',p.locator('.hq-inspect').first.inner_text()[:180])
+  p.screenshot(path='/tmp/review14.png')
+  p.evaluate("""()=>{let rows=Array.from(document.querySelectorAll('.vision-row'));rows.forEach((r,i)=>{if(i!==0&&i!==6&&i!==9)r.querySelector('input[type="checkbox"]').click();});}""")
+  p.locator('.vision-row textarea').first.fill('Olá!')
+  p.locator('.vision-row textarea').nth(6).fill('Oi!')
+  p.locator('.vision-row textarea').nth(9).fill('Olá.')
+  p.click('#comic-review-save')
+  p.locator('#readplay').click()
+  p.wait_for_selector('#hq-subtitle:not([hidden])')
+  print('playing',p.inner_text('#hq-subtitle'))
+  assert 'Alex' in p.inner_text('#hq-subtitle')
+  p.evaluate("document.getElementById('readpause').click()")
+  p.wait_for_timeout(1100)
+  print('pause',p.inner_text('#reader-status'))
+  p.evaluate("document.getElementById('readplay').click();document.getElementById('bookfullscreen').click()")
+  p.wait_for_function("document.getElementById('hq-subtitle').textContent.includes('Oi!')")
+  print('dialogue',p.inner_text('#hq-subtitle'))
+  assert 'Narrador' not in p.inner_text('#hq-subtitle') and 'Alex' not in p.inner_text('#hq-subtitle')
+  p.wait_for_selector('#hq-highlight:visible')
+  assert p.is_visible('#hq-subtitle') and p.is_visible('#booktext img')
+  p.screenshot(path='/tmp/reading14.png')
+  p.evaluate("document.getElementById('readstop').click()")
+  assert p.is_hidden('#hq-subtitle')
+  assert not errs and not bad and not external
+  print('PASS')
+ finally:
+  print('errors',errs[:4],bad[:4],external[:4],p.text_content('#reader-status')[:230]);b.close()

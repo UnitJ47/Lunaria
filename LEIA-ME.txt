@@ -1,0 +1,142 @@
+LUNÁRIA 33 • WINDOWS x64
+Extraia todo o ZIP em uma pasta nova. Feche a janela da versão anterior e abra Lunaria_33_Windows_x64.exe. A interface abre no navegador. Mantenha a janela do servidor aberta durante o uso. Use o mesmo perfil e endereço local para aproveitar preferências e a fila anterior. O código-fonte e os modelos estão incluídos. A maioria dos recursos pesados fica uma única vez no executável. Para desenvolvimento, use o script fonte/restaurar_recursos.py com Go instalado.
+
+PRIMEIROS PASSOS NA VERSÃO 33
+
+1. Abra Editor de saves e clique em Escolher save. Para explorar com dados fictícios, abra Exemplos/Elenco_24.json. Ele serve para experimentar o editor e não deve ser colocado na pasta de saves de um jogo.
+2. Abra o Ateliê de retratos pelo botão Ver 24 retratos ou pelo atalho Alt + G. O editor já terá dado uma imagem a cada personagem encontrado. Escolha um nome, fixe o rosto de que mais gostar e clique em Sortear grupo. Os outros rostos serão redistribuídos.
+3. Use Personalizar ficha para dar um apelido, mudar a moldura ou deixar uma nota. Para criar um pôster, abra Organizar meu elenco e clique em Pôster do grupo. O pôster usa as artes da coleção e os nomes ou apelidos de até 24 personagens por imagem. Para escolher o bloco seguinte, selecione o personagem 25. As 24 ilustrações individuais estão na pasta Retratos.
+4. Para levar as escolhas a outro navegador, use Exportar escolhas e guarde o JSON. Ele contém as notas e os apelidos. Importe pelo mesmo menu no outro aparelho com o save correspondente aberto. As fotos pessoais ficam só na sessão. As artes do ateliê são visuais do editor e não substituem os arquivos de imagem do jogo.
+5. Em Personagens, clique em Comparar para ver duas fichas de RPG Maker. Para ajustar números, clique em + ou − e segure Shift para saltos de dez. Confira as mudanças antes de aplicar e exporte uma cópia. Guarde sempre o original.
+6. No Tradutor, escolha Organizar a fila para conferir duplicados e traduzir uma seleção. Depois de traduzir uma foto, entre em Editar imagem e expanda Revisar e corrigir. A substituição atua nas traduções de todas as áreas ativas que passarem pelos filtros. Atualize a prévia antes de salvar.
+7. No Leitor, abra um livro e use Sessão e metas para marcar páginas. Pressione R para destacar uma linha. Alt + M abre a rádio e Montar playlist organiza a trilha.
+
+O sorteio inicial distribui até 24 imagens distintas. Grupos maiores reutilizam as ilustrações. Escolhas locais usam o nome do arquivo, o formato, identificadores disponíveis do jogo e chaves dos personagens. Arquivos com a mesma identificação podem compartilhar preferências. Mudanças de nome, estrutura ou perfil do navegador podem exigir reimportar as escolhas. Os dados do save são independentes dessas preferências.
+O agrupamento de JSON e Ren’Py usa nomes de campos e estruturas conhecidas. Um personagem pode ficar de fora ou ser agrupado incorretamente. Use a visão de todos os dados se precisar ver os campos sem filtro. Consulte as limitações de Ren’Py mais abaixo.
+A lista detalhada está em Novidades_33.txt. Em Testes_33.txt há resultados e limites da verificação.
+
+MAIS RECURSOS PARA EXPERIMENTAR
+1. Entre em Leitor e clique em Abrir livro. Dentro da pasta Exemplos há um conto de cinco páginas, A_lua_no_bolso.pdf.
+2. No visor, clique em Duas páginas ou aperte D. Use as setas para ver 1 e 2, depois 3 e 4, depois 5. Volte com a seta oposta. Se preferir ver a primeira página sozinha, marque essa opção em Folhear. Para mangás, escolha Direita para esquerda. O texto da narração acompanha uma página por vez.
+3. Em Folhear, clique em Testar som. Escolha o tipo de papel e regule o volume. O efeito é sintetizado no aparelho. Se o sistema pedir menos movimento, a animação fica desativada. A opção Preparar o próximo par usa memória para antecipar a exibição. Desmarque-a se faltar memória no computador.
+4. Clique em Música ou use Alt+M. Escolha uma faixa para iniciar. Experimente o filtro Calma, o coração das favoritas e o botão + para decidir o que toca a seguir. Use Minimizar para continuar trabalhando. A música e a virada de página têm volumes independentes e podem ficar mais baixas durante a narração.
+5. Em Atalhos (Ctrl+K), escolha a fonte e o formato dos botões. Você também pode esconder os resumos das abas ou desligar o brilho de clique.
+
+FOTOS
+Na aba Tradutor, escolha a direção de tradução. Em Tradutor de fotos, confira o idioma da imagem, o perfil e a fonte. Use Escolher fotos ou Colar imagem. Depois confira a fila e pressione Iniciar tradução. A colagem depende da permissão do navegador.
+
+Para capturas de tela nítidas, experimente Rápido com OCR detalhado desmarcado. Para texto miúdo, use Letras pequenas. Para uma página com iluminação irregular, escolha Luz e sombras. Revisão dupla faz mais trabalho e pode demorar mais. A porcentagem de confiança vem do reconhecedor. Uma palavra com porcentagem alta também pode estar errada.
+
+Em Editar imagem, examine o original e a tradução. Selecione uma caixa ou marque uma área, clique em OCR da área e confira o texto antes de traduzir o trecho. Próxima dúvida percorre as regiões desativadas ou com confiança abaixo de 60%. Exporte uma cópia e confira o resultado. O reconhecimento pode falhar em letras sobre desenhos, fontes estilizadas ou linhas sobrepostas.
+
+MÚSICA E PRIVACIDADE
+O catálogo tem 1.115 títulos e cerca de 63 h 47 min de música. A duração é calculada pelos metadados. O ZIP inclui a lista, sem os MP3. Tocar uma faixa faz o servidor local do programa solicitar aquele áudio pela internet em incompetech.com. Uma faixa pode demorar ou ficar indisponível. As escolhas de música ficam no perfil do navegador. Favoritar uma faixa só grava sua identificação.
+
+A música funciona independentemente do modo de tradução. No modo híbrido o tradutor pode enviar trechos de texto a serviços de terceiros. Para manter o conteúdo de um documento no computador, selecione Só no aparelho e confira os idiomas instalados. A Lunária não cobra por uso. Os serviços externos podem impor limites, exigir rede ou mudar as condições de acesso. As licenças dos modelos e da música continuam valendo.
+
+Créditos da trilha • Kevin MacLeod (incompetech.com)
+Catálogo e títulos • fonte/soundtrack32.json
+Origem • https://incompetech.com/music/royalty-free/music.html
+Licença indicada no catálogo • Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+As faixas são transmitidas da origem. Os nomes de gêneros e climas foram adaptados para a busca em português.
+
+Consulte Novidades_33.txt para a lista numerada das mudanças e Testes_33.txt para saber o que foi medido.
+
+PRIMEIRA LEITURA
+No Leitor, clique em Abrir livro. Em PDFs com sumário incorporado, escolha um capítulo pelo menu acima da página. Use Texto da narração para revisar como o livro será lido. Em Conferir extração e margens, veja o que foi extraído e quais linhas foram omitidas. Se as letras vierem trocadas, use Refazer com OCR. Confira o idioma em Leitura de PDF. O reconhecimento por imagem pode levar mais tempo e errar nomes. A capa pode não conter texto legível.
+
+Para ajustar uma palavra ou a interpretação de uma fala, edite a transcrição, selecione o texto e toque em um efeito. Aplique à página ou escolha Aplicar e ler. Restaurar volta à extração. Essas mudanças valem na sessão e deixam o arquivo original intacto. Para conservar um roteiro use Baixar TXT antes de sair ou trocar de livro.
+
+VOZ E EFEITOS
+Abra Leitor, Criar roteiro, Usar exemplo e Escolher vozes. Para os efeitos completos escolha uma voz incluída, como Helena. Experimente uma voz fixa ou o sorteio. Os comandos também funcionam no texto de livros e TXT durante a narração. As falas de HQ usam os controles próprios do elenco.
+[respirar] Você ouviu isso? [sussurrar] Há alguém lá fora. [pausa 700ms] [voz dramática] A porta se abriu! [normal] Era só o vento.
+Também são aceitos [susurrar], [suspirar], [rir], [calma], [triste], [alegre], [ênfase], [rápido] e [devagar]. Os estilos continuam até outro estilo, [normal] ou um salto na leitura. Respiração, pausa e risada valem para a fala seguinte. Pausas chegam a cinco segundos por trecho. As vozes do navegador dependem do fornecedor e aproximam os efeitos com ritmo, volume, tom e pausas. O aplicativo não usa a API do ElevenLabs.
+
+TRADUZIR PDF
+Em Tradutor, abra Perfil de PDF. Analisar PDF examina uma amostra de até 12 páginas no aparelho e apresenta uma sugestão. Para entrar na fila use Escolher arquivos. Traduzir parágrafos completos agrupa linhas próximas de prosa nas páginas com texto e distribui o resultado nas caixas originais. Desative em listas, versos ou tabelas. Escolha Manter imagens para documentos ilustrados. Só texto prioriza a velocidade. Revise a saída, especialmente em colunas e fontes incomuns.
+
+ATALHOS E SAVES
+Ctrl+K abre a busca de comandos, o contraste, o tamanho de texto e o modo compacto. Alt+1, Alt+2 e Alt+3 alternam entre as três abas. No editor, use a busca de seções, compare dois arquivos do mesmo jogo e guarde um backup antes de exportar.
+O relatório Testes_33.txt descreve a avaliação da versão. Os demais relatórios numerados registram versões anteriores.
+
+POTÊNCIA MÁXIMA
+Na aba Tradutor, escolha a direção e clique em Ativar potência máxima. A marca verde indica que o modo híbrido e a potência máxima estão ativos. Para reduzir o uso de recursos, selecione Equilibrar ou escolha Leve nas configurações. Em Desempenho, acompanhe os pedidos de rede, motores de tradução, processamento das imagens e trechos recuperados.
+Uma instalação nova começa no perfil de potência máxima. O programa reaproveita preferências do navegador. Trabalhos retomados preservam a direção e o modo de tradução salvos no início.
+
+COMO A REDE AJUDA
+Os motores locais e a internet dividem o lote. Memória, glossário e atalhos resolvem trechos conhecidos antes de usar a rede. Se o serviço demorar ou recusar uma parte, o programa tenta completar os trechos pendentes no aparelho, se houver modelo compatível. Em textos curtos, a memória ou um único motor pode resolver tudo. A contagem de traduções online pode ficar em zero.
+A tradução híbrida pode enviar texto ao Google e ao MyMemory. Isso inclui texto reconhecido em imagens e documentos. Ao longo do lote, todo o conteúdo traduzível pode passar por esses serviços. Para conteúdo privado, escolha Só no aparelho antes de iniciar e selecione uma voz incluída no leitor. Alguns modelos extras precisam ser baixados. A narração online usa o serviço do navegador. O editor de saves permanece no aparelho.
+
+USO E LIMITES
+O programa não cobra assinatura nem exige cadastro. Não há franquia própria de palavras, minutos ou traduções diárias. A fila aceita mais de 500 arquivos. Serviços externos podem limitar, interromper ou alterar o atendimento. A rapidez varia com o hardware, o conteúdo e a conexão. Os limites de tamanho de arquivo, páginas, memória, armazenamento e exportação ZIP continuam valendo. PDFs admitem até 2.000 páginas. O ZIP de resultados usa o formato comum, com menos de 4 GB e até 65.534 entradas.
+Confira os resultados antes de substituir arquivos. Sempre conserve originais e backups de saves.
+
+VOZES BRASILEIRAS
+Abra o Leitor e escolha Ler em voz alta. Na janela Quem vai ler?, escolha Somente online · PT-BR para mostrar as vozes brasileiras disponíveis pela internet. Teste cada opção em Ouvir. Se a lista estiver vazia, use Atualizar vozes no leitor ou abra o endereço do aplicativo em outro navegador. A lista depende do sistema e do navegador.
+É possível escolher uma voz fixa ou sortear entre duas ou mais. A opção de reserva é voluntária. Se estiver ligada e a voz online falhar, o leitor repete o trecho com Helena ou Faber. A entonação das vozes do navegador depende do suporte do serviço. Respiros adicionados são recurso das vozes incluídas.
+
+PORTUGUÊS → INGLÊS
+1. Na aba Tradutor, escolha Português → inglês em Direção da tradução, acima de Entrada de arquivos.
+2. Arraste os arquivos ou use Escolher arquivos. Clique em Iniciar tradução. Confira o resultado e use Baixar ou baixe o lote em ZIP.
+3. Para uma frase, abra Traduzir texto colado. Digite ou cole o texto e pressione Ctrl + Enter. Use Copiar para levar a tradução a outro aplicativo.
+4. Para voltar a traduzir para português, escolha a primeira opção do seletor. O texto colado funciona entre inglês e português. A fila de arquivos aceita os demais idiomas de origem que já estavam disponíveis.
+
+O modelo português → inglês está incluído e pode cooperar com a rede. A direção seleciona o OCR em português. Para trabalhar sem internet, use PDF Visual ou Rápido. O modo Clássico pode baixar componentes externos. O modo Rápido prioriza texto e pode omitir fotos e desenhos. Use Visual para preservar as imagens da página. Confira nomes, falas ambíguas e pontuação, especialmente em páginas escaneadas.
+A direção é salva neste navegador e aplicada a cada novo trabalho ao clicar em Iniciar tradução. Trabalhos já iniciados mantêm a direção original ao retomar. Para mudar um trabalho concluído, guarde o resultado e use Refazer do zero ou adicione novamente o arquivo original.
+O glossário é separado por direção. Em Português → inglês, use uma entrada por linha, por exemplo Mochila = Satchel. O glossário tem prioridade sobre os termos de menus. Nas tabelas Unity Localization, células em inglês já preenchidas ficam intactas.
+Os modelos e créditos novos estão em Modelos_29.txt. As medições e as limitações da versão atual estão em Testes_33.txt. A narração permanece em português.
+
+LEITURA • PORTUGUÊS DO BRASIL
+Abra o arquivo no leitor e clique em Ler em voz alta. Antes da leitura, escolha uma voz fixa ou marque duas ou mais para o sorteio por balão ou trecho. Em HQs você também pode usar o elenco configurado na revisão. Use Ouvir para testar e Começar leitura para confirmar. O sorteio mantém a voz do mesmo balão. A pausa não exige escolher outra vez.
+Vozes femininas • Helena, Luna, Flora e Clara. Vozes masculinas • Faber, Cadu, Jeff e Edresson.
+BR identifica modelos Piper brasileiros. PT indica perfis Supertonic 3 em português (Luna, Flora e Clara), que podem apresentar sotaque diferente. Para restringir o sorteio aos brasileiros, marque apenas BR. As oito vozes são locais. Vozes extras do navegador marcadas como online podem enviar o texto ao provedor.
+Deixe Interpretação em Natural. No seletor, use entonação Natural ou Expressiva para variar ritmo, altura e pausas conforme a frase. Estável desliga o sorteio da entonação. Os respiros são simulados e ocasionais. Essa opção é independente do sorteio de vozes e não controla vozes externas.
+Teste com Chromium em Linux • áudio não silencioso nas oito amostras, seletor e memória de sorteio. Sem avaliação auditiva regional nem execução nativa Windows.
+Modelos e fontes em Creditos_27.txt, Helena.md e AVISO_SUPERTONIC_3.txt. O uso dos perfis Supertonic está sujeito à LICENCA_SUPERTONIC_3.txt, incluindo restrições do Anexo A.
+ 
+TRADUÇÃO • VERSÃO 26
+Escolha o idioma de origem antes de adicionar os arquivos. Em computadores compatíveis, o modo Equilibrada ou Máxima prepara o motor local antecipadamente para inglês, espanhol ou russo selecionados. Use Somente motor local para arquivos privados. O Hiper pode enviar textos a terceiros.
+No PDF Visual, o programa envia páginas diretamente ao processamento de imagem quando possível e adianta uma página em computadores compatíveis. PDF Rápido prioriza o texto e pode remover imagens. O TXT reaproveita a análise de linhas repetidas. As imagens têm novo processamento de contraste e reaproveitam os trabalhadores do navegador no lote. Veja Medicoes_26.txt para os resultados.
+
+LEITOR DE DIÁLOGOS • HQ e mangá
+No leitor, abra Comic Vision e selecione HQ ou mangá, idioma e ordem das páginas. Escolha o modo do Leitor de diálogos antes de abrir o arquivo PDF, CBZ ou as imagens. A opção fica salva no navegador.
+• Ler enquanto prepara (padrão) libera a narração da página atual e adianta o restante em segundo plano.
+• Preparar tudo antes de narrar aguarda a varredura. Depois confira os avisos e pressione o botão de leitura. A imagem atual continua visível durante a preparação.
+• Sob demanda usa o fluxo de leitura anterior. Preparar todas as páginas inicia a varredura manualmente.
+Parar preparação evita novas páginas da varredura. As já iniciadas podem terminar. Ao retomar, resultados prontos são reaproveitados. Em Falas por página, pesquise, clique para navegar ou salve o TXT com as falas confirmadas das páginas prontas. Verifique as páginas sinalizadas com Revisar página. O progresso conta páginas processadas, inclusive sem texto. Para renovar uma página antiga use Repetir OCR. Guarde as correções antes de repetir.
+O reconhecimento usa até duas páginas em paralelo em aparelhos compatíveis. No modo Leve a varredura é sequencial. Traduções de falas estrangeiras podem usar serviços externos. A preparação reconhece texto e não gera previamente os áudios.
+Teste em Chromium Linux com duas tarefas, seis páginas sintéticas em português e dois balões por página. Foram confirmadas 12 falas em cada modo automático. A preparação levou 3,33 s no modo antecipado e 3,02 s no simultâneo em uma execução. Sem teste de áudio ou execução nativa Windows. Resultados variam com a obra e o computador.
+
+INÍCIO RÁPIDO PARA TRADUZIR PARA PORTUGUÊS
+Selecione Somente motor local e clique em Inglês, Espanhol ou Russo antes de iniciar. O atalho aplica o idioma ao TXT, JSON, documento e leitura de imagens. Use Rápido para PDF com texto quando puder dispensar ilustrações. Use Visual para preservar imagens. Adicione o arquivo original e inicie a tradução em uma tarefa nova.
+Se a preparação do motor Clássico falhar ou demorar mais de 10 segundos, o aplicativo tenta o modo Visual. A retomada do Clássico não se aplica nessa conversão. Se o PDF tiver senha, use uma cópia desbloqueada. Páginas escaneadas usam reconhecimento de texto e requerem revisão.
+Veja Testes_24.txt para medições e limitações.
+
+
+OCR DE IMAGENS, DOCUMENTOS E QUADRINHOS
+Use o modo Equilibrada ou Máxima com Edge ou Chrome atualizado. Em potência máxima o OCR pode usar três leitores quando o navegador informa pelo menos 8 GB e 8 processadores lógicos. O modo equilibrado usa até dois leitores em aparelhos com pelo menos quatro processadores lógicos e 4 GiB de memória informada ou estimada. Leve usa um leitor. O número de tarefas simultâneas é limitado para conter o uso de memória. A memória de OCR fica na sessão. Leituras idênticas compartilham o resultado quando as opções coincidem. A leitura forçada ignora a memória.
+Escolha o idioma correto antes de iniciar. Para mangá com texto vertical, escolha Japonês vertical e configure a ordem de leitura. Confira a revisão dos balões. Em imagens comuns, um modelo pequeno avalia se as letras são grandes o suficiente para reduzir a resolução usada pelo OCR. O modo detalhado evita essa redução. A imagem de saída mantém a resolução de origem.
+Em OCR local • letras e páginas, Identificar uma letra isolada recebe um recorte com um caractere em fundo uniforme e dá três hipóteses. O vocabulário é limitado a 215 caracteres. Letras fora desse conjunto podem receber uma sugestão incorreta. Frases e páginas continuam usando o Tesseract. Os modelos locais não exigem chave paga.
+
+REN’PY NO EDITOR PRINCIPAL
+1. Com o jogo fechado, copie seu slot .save para outra pasta. Use somente arquivos próprios e confiáveis.
+2. No Editor de saves, use Escolher save, o primeiro campo. A segunda entrada serve para comparação. O EXE já inclui o leitor Ren’Py, sem Python externo.
+3. Busque uma variável pelo nome ou valor. Experimente money, gold, coins, love, trust ou day. Os filtros dependem dos nomes escolhidos pelo jogo. Use Tudo para ver também os nomes incomuns.
+4. Altere um campo e clique em Alterar. Para vários campos, marque linhas e use Alterar em lote. Confira a comparação, desfaça se necessário e exporte a cópia. O editor reabre a saída e verifica os valores antes de baixar.
+5. Guarde o original e teste a cópia em separado. O slot precisa pertencer ao mesmo jogo e versão. O editor não executa o pickle. A exportação do ZIP pode aumentar o tamanho. O limite é 64 MiB, inclusive para os dados descompactados.
+Suporte parcial a ZIP com log, store.* com números, textos Unicode, booleanos e valores simples aninhados em listas e dicionários. Referências compartilhadas, internos, classes, persistent e variantes proprietárias podem não aparecer. Saves assinados perdem a validade da assinatura após a alteração. O programa não gera novas assinaturas. O jogo pode rejeitar o arquivo. Não desative as proteções do jogo.
+
+OUTROS FORMATOS
+O perfil do editor é escolhido pelo conteúdo. RPG Maker MV/MZ mantém inventário e personagens. Nos personagens, abra o Ateliê de retratos para escolher entre 24 ilustrações de perfil. JSON e dados compactados usam explorador de campos. Formatos com o mesmo conteúdo podem usar o mesmo painel.
+Para SQLite, Flash SOL AMF0, dados de texto, plist e outros formatos adicionais use OFICINA.cmd com Python 3.11 ou mais recente com SQLite. A oficina separada tem limite de 32 MiB. A extensão SAV, DAT ou ES3 não garante compatibilidade. Sem suporte geral a criptografia.
+
+TRADUTOR
+Escolha as opções antes de iniciar. O modo Hiper pode enviar textos a terceiros. Prefira Somente motor local para documentos privados. Inglês, espanhol e russo para português estão incluídos. Espanhol e russo usam inglês como idioma intermediário. Outros idiomas podem exigir internet. O modo PDF Rápido recria o texto sem imagens. Visual redesenha páginas e pode mudar fontes ou perder links. O modo Clássico usa o motor anterior com retomada e pode baixar componentes. Verifique OCR e diagramação. WOLF aceita mapas MPS, CommonEvent.dat e DXArchive v8 com índice aberto, sem criptografia e blocos simples ou LZ. Outros blocos podem ficar intactos. Para japonês mude o idioma de entrada.
+
+VERIFICAÇÃO DA VERSÃO 23
+Treino de dois modelos auxiliares com 19.600 exemplos sintéticos, 16.600 de treino e 3.000 de validação. São 100 arquivos de fonte latina, incluindo estilos da mesma família, e quatro arquivos Noto CJK com variantes regionais. Foram cobertas 50 cores e 100 tamanhos de 10 a 109 px, em combinações amostradas. A validação aleatória inclui as mesmas famílias do treino. Não mede desempenho em páginas reais. A rede de caracteres atingiu o limite de 75 épocas antes da convergência. Os pesos, os resultados e o código ficam em fonte/public/vision23.json e fonte/training. Fontes do treino não são necessárias para executar o aplicativo.
+Em uma versão anterior, 105 testes Node passaram. Alguns usam simulações, incluindo a ordem dos balões verticais e a fila de páginas escaneadas. Um PDF de 30 páginas de texto sintético teve 30 números preservados na saída do modelo local em Node. O leitor de Ren’Py passou nos testes sintéticos de protocolos 2 a 5.
+O teste em Linux com Tesseract nativo e os arquivos de idioma do app usou 20 recortes sintéticos de quatro frases com variação de tamanho e cor. Foram 18 correspondências exatas ignorando espaços. Duas variantes em chinês tiveram um caractere incorreto. A média de dois ensaios foi 2,31 s em série e 1,17 s com dois processos. É uma medição de paralelismo nativo, sem incluir interface, tradução ou renderização. Não é uma comparação entre versões do EXE. Não houve teste no Windows ou no navegador completo, comparação com Google Lens nem comprovação de aceleração de 1000 vezes.
+
+Edição compacta • Os cinco modelos Piper têm os pesos grandes arredondados a 13 bits de fração para reduzir o tamanho do pacote. O formato de execução continua float32. As oito vozes estão incluídas.

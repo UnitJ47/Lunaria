@@ -1,0 +1,177 @@
+LUNÁRIA 32    •    166 MUDANÇAS EM RELAÇÃO À VERSÃO 31
+
+RÁDIO LUNÁRIA
+001   Catálogo pesquisável de 1.115 músicas sem incluir os MP3 no ZIP.
+002   Reprodução pela internet enquanto você troca de aba.
+003   Player acessível pela barra superior.
+004   Abertura sem sair do leitor em tela cheia.
+005   Atalho Alt+M para abrir a rádio.
+006   Miniplayer com o nome da faixa atual.
+007   Opção de ocultar o miniplayer sem interromper a faixa.
+008   Retorno à faixa ouvida anteriormente.
+009   Avanço manual mesmo quando a repetição está ligada.
+010   Botão de pausa com retomada da posição.
+011   Parada que encerra a transmissão.
+012   Controle de volume independente da voz.
+013   Silenciar preservando o nível escolhido.
+014   Redução opcional do volume durante a narração.
+015   Retorno gradual ao volume anterior ao fim da fala.
+016   Indicação numérica do volume ajustado durante a narração.
+017   Barra de posição com busca em transmissões compatíveis.
+018   Tempo decorrido e duração da faixa no player.
+019   Disco animado durante a reprodução.
+020   Indicador de atividade na barra superior.
+021   Temporizador de 5 a 90 minutos.
+022   Contagem regressiva para o desligamento.
+023   Reprodução aleatória com embaralhamento da lista.
+024   Repetição de uma única faixa ou de toda a seleção.
+025   Surpreenda-me escolhe uma faixa entre os resultados atuais.
+026   Coleção de favoritas acessível pelo coração.
+027   Fila manual que tem prioridade sobre a ordem da lista.
+028   Remoção individual de itens da fila.
+029   Ação para esvaziar a fila inteira.
+030   Histórico das 50 últimas músicas distintas que começaram a tocar.
+031   Limpeza do histórico sem apagar favoritas.
+032   Restauração da faixa selecionada sem iniciar áudio ao abrir o app.
+033   Memória de volume, mudo e modos de reprodução.
+034   Pesquisa de título, código e etiquetas sem exigir acentos.
+035   Filtro de gênero com 21 categorias.
+036   Filtro por clima musical.
+037   Ordenação por título, duração ou ritmo.
+038   Contagem de faixas e duração total da seleção filtrada.
+039   Exibição de batidas por minuto quando disponíveis.
+040   Leitura do catálogo em grupos de 32 linhas para reduzir o trabalho de desenho.
+041   Filtros separados das listas que precisam manter uma ordem manual.
+042   Crédito do artista e acesso à origem e à licença.
+043   Tentativas limitadas para pular transmissões indisponíveis.
+044   Mensagens para bloqueio de reprodução e ausência de conexão.
+
+LEITOR
+045   Exibição de duas páginas reais de PDF lado a lado.
+046   Visualização dupla para quadrinhos ilustrados.
+047   Pares de páginas virtuais nos textos.
+048   Avanço e retorno pelo par inteiro.
+049   Opção de manter a capa isolada.
+050   Última folha sem par ocupa a largura do visor.
+051   Ordem da dupla conforme a configuração do mangá.
+052   Escolha manual da direção visual para qualquer livro.
+053   Setas direcionais adaptadas à ordem de leitura.
+054   Gestos horizontais em tela cheia adaptados à direção.
+055   Tecla D para trocar a quantidade de páginas.
+056   Home e End para acessar as pontas do livro.
+057   Cliques na outra página mudam a página ativa.
+058   Seleção por teclado com Enter em cada folha.
+059   Página ativa identificada para tecnologias assistivas.
+060   Faixa numérica do par sobre o visor.
+061   Destaque opcional da folha ativa com número e sublinhado.
+062   Controle de espaço entre páginas.
+063   Sombra central opcional.
+064   Visualização do par em tela cheia.
+065   Rolagem individual para páginas virtuais compridas.
+066   Animação de giro com perspectiva e sombra em movimento.
+067   Alternativas de deslizamento e dissolução.
+068   Modo de virada instantânea.
+069   Duração ajustável de 120 a 800 ms.
+070   Respeito à preferência de movimento reduzido do sistema nas viradas.
+071   Virada em sentido inverso ao voltar no livro.
+072   Aproveitamento da imagem já exibida durante a transição.
+073   Som local de página gerado sem baixar arquivos.
+074   Escolha entre folha fina, papel macio e papel grosso.
+075   Pequena variação de timbre entre viradas.
+076   Volume da virada independente da música.
+077   Opção de folhear em silêncio.
+078   Atenuação do papel durante a narração.
+079   Teste de som sem mudar de página.
+080   Memória das preferências do visor.
+081   Restauração das opções originais de leitura dupla e efeitos.
+
+TRADUÇÃO DE FOTOS
+082   Acesso direto ao tradutor de fotos na abertura da aba.
+083   Seletor de várias imagens com envio à fila.
+084   Colagem de imagem quando permitida pelo navegador.
+085   Perfil Inteligente com verificação extra de regiões de baixa confiança.
+086   Perfil Rápido para imagens nítidas com menor resolução de análise.
+087   Perfil Letras pequenas com ampliação antes do reconhecimento.
+088   Perfil Luz e sombras com normalização local do contraste.
+089   Perfil Documento para procurar um bloco de prosa.
+090   Perfil Legenda para recortes com uma única linha.
+091   Perfil Fundo escuro que inverte o contraste na análise.
+092   Perfil Revisão dupla com duas passagens complementares.
+093   Orientação de uso atualizada conforme o perfil.
+094   Idioma da foto sincronizado com o seletor geral de reconhecimento.
+095   Limiar ajustável de confiança para redesenhar uma região.
+096   Controle de agrupamento de linhas de prosa.
+097   Opção de recuperação automática de leituras fracas.
+098   Combinação por posição para recuperar linhas que só aparecem em uma das leituras.
+099   Proteção contra mesclar uma caixa grande sobre duas falas já identificadas.
+100   Comparação de confiança e comprimento antes de substituir um trecho.
+101   Conversão das coordenadas para o tamanho da imagem original.
+102   Fonte padrão da tradução escolhida antes de iniciar o lote.
+103   Novas fontes de imagem com serifa, geométrica, monoespaçada e de impacto.
+104   Carregamento sob demanda das fontes incorporadas usadas no desenho.
+105   Escolha de alinhamento de texto por região.
+106   Contorno automático, forçado ou desativado.
+107   Aplicação do estilo de uma caixa às demais sem copiar o texto.
+108   Reconhecimento apenas do recorte selecionado no editor.
+109   Ampliação e margem de leitura específicas para o recorte.
+110   Navegação para a próxima caixa desativada ou com confiança abaixo de 60%.
+111   Exportação de TXT com os trechos originais e suas traduções.
+112   Relatório da última foto com número de regiões e confiança média.
+113   Contagem dos trechos com confiança baixa para revisão.
+114   Tempo de preparação e reconhecimento separado da tradução.
+115   Indicação quando uma leitura anterior foi reutilizada.
+116   Memória das preferências de foto e botão de restauração.
+
+APARÊNCIA, NAVEGAÇÃO E SAVES
+117   Escolha de fonte da interface entre cinco famílias, conforme a disponibilidade no computador.
+118   Botões com relevo, arredondados ou discretos.
+119   Resposta visual de pressão para cliques.
+120   Brilho de clique configurável no local do toque.
+121   Desativação dos efeitos de clique com movimento reduzido.
+122   Restauração do estilo sem perder os ajustes do tradutor.
+123   Faixas de resumo nas três áreas, com opção de ocultá-las.
+124   Volume em bytes, KB, MB ou GB do lote carregado.
+125   Contagem de imagens com atalho para as opções de foto.
+126   Contagem de trechos reutilizados com atalho de desempenho.
+127   Progresso do lote acessível no início da aba.
+128   Página ativa e total do livro no resumo do leitor.
+129   Contagem de palavras da página ativa.
+130   Tempo de fala estimado que acompanha a velocidade da voz.
+131   Indicador de visualização individual ou dupla.
+132   Resumo do formato do save e da quantidade de personagens reconhecidos.
+133   Número de mudanças locais com acesso à revisão.
+134   Nome da seção atual com atalho para a edição.
+135   Acesso direto ao save de exemplo na abertura do editor.
+136   Escolha de 30, 60 ou 120 linhas por página do editor.
+137   Atalhos para primeira e última páginas da tabela de saves.
+138   Limpeza da busca do editor com retorno do foco ao campo.
+139   Tecla / para pesquisar na fila ou na lista de campos visível.
+140   Filtros rápidos de status que removem buscas e tipos incompatíveis da fila.
+141   Cópia do resumo da fila sem nomes de arquivos.
+142   Novos comandos em Ctrl+K para fotos, rádio, páginas, efeitos e save de teste.
+143   Cabeçalho adaptado para manter os comandos em janelas menores.
+144   Resumos em duas colunas quando a janela é estreita.
+
+DESEMPENHO E ESTABILIDADE
+145   Cálculo dos principais indicadores da fila em uma única passagem.
+146   Remoção de uma cópia desnecessária da fila sem filtros.
+147   Reutilização do nome normalizado nas buscas de arquivo.
+148   Pesquisa por nome de arquivo sem exigir acentos.
+149   Cálculo das datas da fila sem expandir milhares de parâmetros.
+150   Reutilização dos termos de busca de cada campo do save enquanto seus valores não mudam.
+151   Reutilização das regras de ordenação numérica em português no editor.
+152   Contagem das categorias do save uma vez por índice.
+153   Reaproveitamento do texto limpo de uma página já inspecionada.
+154   Atualização da análise de PDF quando uma margem passa a ser reconhecida como repetição.
+155   Reaproveitamento da identificação de uma imagem imutável em consultas repetidas ao OCR.
+156   Separação da memória de OCR por perfil de foto para evitar reaproveitamento indevido.
+157   Atalho do perfil Rápido que evita copiar todos os pixels de volta para o processador.
+158   Reutilização da luminosidade em sequências de pixels da mesma cor.
+159   Preparação opcional das duas próximas páginas ilustradas.
+160   Suspensão da antecipação de páginas quando a aba está oculta ou o computador está sob pressão.
+161   Liberação de imagens temporárias distantes do par atual.
+162   Descarte de resultados de páginas que terminaram de carregar após outra navegação.
+163   Catálogo da rádio carregado apenas quando solicitado.
+164   Transmissão restrita aos identificadores internos do catálogo.
+165   Validação dos pedidos de trechos de áudio.
+166   Interrupção da busca por uma faixa se a conexão inicial demorar demais.

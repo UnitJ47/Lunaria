@@ -1,0 +1,58 @@
+Bergamot Translator 0.4.9, Mozilla Public License 2.0
+https://github.com/browsermt/bergamot-translator
+Distribuição original e código-fonte disponíveis no projeto acima. O ajuste do NexoLíngua aparece em mt/translator-worker.js.
+Mozilla Firefox Translations models, MPL 2.0
+https://github.com/mozilla/translations
+Tesseract.js e Tesseract.js-core, Apache License 2.0
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+https://github.com/tesseract-ocr/tessdata_fast
+Fontes e decodificador TIFF
+https://github.com/google/fonts
+https://github.com/photopea/UTIF.js
+
+Acorn 8.15.0 — https://github.com/acornjs/acorn — MIT (acorn.txt).
+
+Mosaico Studio 15.0
+Kokoro-82M v1.0 · Hexgrad / ONNX Community · Apache-2.0
+https://huggingface.co/hexgrad/Kokoro-82M
+https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+Modelo quantizado, tokenizador e 3 matrizes de estilo para português.
+Efeitos infantis são ajustes de reprodução do Mosaico.
+ONNX Runtime Web 1.22.0 · Microsoft · MIT (onnxruntime.txt)
+https://github.com/microsoft/onnxruntime
+eSpeak NG · pacote @echogarden/espeak-ng-emscripten
+Compilação sem alterações. GPL-3.0 em tts/COPYING. Instruções em tts/README.md.
+https://github.com/echogarden/espeak-ng/tree/fork
+https://github.com/espeak-ng/espeak-ng
+
+Piper · português do Brasil
+Redes VITS ONNX e configurações originais. Cartões dos modelos na pasta tts.
+https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/faber/medium
+https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/cadu/medium
+A inferência usa ONNX Runtime Web. Os cartões indicam CC0 para os conjuntos de dados.
+
+PDF.js · Mozilla · Apache 2.0
+https://github.com/mozilla/pdf.js
+Licença em pdfjs/LICENSE. Créditos adicionais nas pastas wasm, cmaps e standard_fonts.
+
+Supertonic 3 • Copyright (c) 2026 Supertone Inc.
+https://huggingface.co/Supertone/supertonic-3
+Referência do repositório consultado • 3cadd1ee6394adea1bd021217a0e650ede09a323
+
+O uso e a redistribuição do modelo e de seus derivados estão sujeitos à licença BigScience Open RAIL-M incluída, em especial às restrições obrigatórias da cláusula 5 e do Anexo A. Consulte LICENCA_SUPERTONIC_3.txt ou public/tts/express/LICENSE antes de usar ou distribuir o modelo. Ao redistribuí-lo, preserve os avisos, a licença e as restrições de uso e incorpore as restrições como termos obrigatórios para o destinatário.
+
+Alterações do Mosaico Studio 17 • Os quatro arquivos .ms16 nesta distribuição são derivados dos modelos ONNX originais. Pesos armazenados em meia precisão são convertidos para ponto flutuante de 32 bits durante a leitura. O script de conversão está em fonte/training/pack16.py. Os perfis F1 a F5 e M1 a M5 são usados com nomes de exibição locais. Lia e Leo são personagens sintéticos que combinam perfis e modulação digital. O efeito de sussurro é processado pelo aplicativo. A geração de fala está configurada para português.
+
+Referência para a integração • https://github.com/supertone-inc/supertonic
+Exemplos de código sob a licença MIT (public/licenses/supertonic-MIT.txt).
+
+Mosaico Studio 17.0 • vozes e prosódia
+O perfil pm_jeff.bin foi criado nesta versão com os perfis pm_alex, pm_santa e pf_dora do Kokoro-82M, sob Apache-2.0. Ver training/profile17.py e a licença em public/licenses. As misturas de Supertonic são calculadas localmente, com os perfis originais e as condições de uso já indicadas. Os arquivos .ms16 foram alterados pelo Mosaico e conservam a licença do modelo. Os personagens de timbre infantil são efeitos sintéticos.
+
+Dados de treino do módulo de prosódia • FLEURS, Google, Conneau et al. (2022), subconjunto pt_br
+https://huggingface.co/datasets/google/fleurs
+https://arxiv.org/abs/2205.12446
+Licença dos dados • Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Adaptação • foram extraídos indicadores relativos de frequência fundamental e intensidade em dez intervalos. O módulo intonation17.mjs foi treinado do zero para prever essas características e tem a mesma licença CC BY 4.0. Não contém gravações, transcrições ou identidades de falantes. Os sintetizadores usam os modelos e as licenças informados acima.

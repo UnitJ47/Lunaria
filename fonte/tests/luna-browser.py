@@ -1,0 +1,31 @@
+from playwright.sync_api import sync_playwright
+import zipfile
+with sync_playwright() as q:
+ b=q.chromium.launch(executable_path=__import__('os').getenv('CHROMIUM'),args=['--no-sandbox'])
+ p=b.new_page(viewport={'width':1366,'height':880})
+ p.on('pageerror',lambda e:print('ERROR',e,flush=True))
+ p.set_default_timeout(12000)
+ p.goto('http://127.0.0.1:4173');p.wait_for_selector('#add:enabled')
+ p.wait_for_timeout(450);p.screenshot(path='shot.png')
+ p.select_option('#lang','en');p.select_option('#textmode','local')
+ p.click('#lex summary');p.fill('#gloss','Inventory = Mochila')
+ p.set_input_files('#files',[dict(name='test.txt',mimeType='text/plain',buffer=b'D_TEXT Day\r\nInventory\r\n<SG\xe8\xaa\xac\xe6\x98\x8e: String Pants (Blue)\r\nOpen the door.\r\n'),dict(name='test.json',mimeType='application/json',buffer=b'{"text":"Inventory","id":35}'),dict(name='model.txt',mimeType='text/plain',buffer=b'The little cat is sleeping on the roof of the old house.')])
+ p.click('#start-batch');p.wait_for_timeout(2000);print(p.inner_text('#jobs'),flush=True)
+ p.wait_for_function("document.querySelectorAll('.job[data-status=done]').length===3",timeout=30000)
+ p.locator('.job').first.get_by_text('Revisar texto',exact=True).click()
+ p.fill('#edfind','Mochila');p.locator('#edrows textarea').first.fill('Bolsa \\V[3]');p.click('#edapply');p.wait_for_function("document.querySelector('#edmsg').textContent.includes('Marcadores')")
+ p.locator('#edrows textarea').first.fill('Bolsa');p.click('#edapply');p.wait_for_selector('#editor',state='hidden')
+ p.reload();p.wait_for_selector('#zip:enabled')
+ with p.expect_download() as d:p.click('#zip')
+ with zipfile.ZipFile(d.value.path()) as z:
+  for name in z.namelist():print(name,z.read(name).decode())
+  assert b'D_TEXT Dia\r\nBolsa\r\n<SG' in z.read('test.txt') and b'Mochila' in z.read('test.json')
+ p.evaluate("""()=>{TranslatorEngine.translate=async()=>{throw Object.assign(Error('Falha simulada'),{retry:true,partial:new Map()})}}""")
+ p.set_input_files('#files',dict(name='failure.txt',mimeType='text/plain',buffer=b'Open the door.'))
+ p.locator('.job').filter(has_text='failure.txt').get_by_text('Iniciar tradução',exact=True).click()
+ p.get_by_text('Completar manualmente',exact=True).click(timeout=20000)
+ p.locator('#edrows textarea').first.fill('Abra a porta, por favor.')
+ p.click('#edapply');p.wait_for_selector('#editor',state='hidden')
+ with p.expect_download() as d:p.locator('.job').last.get_by_text('Baixar',exact=True).click()
+ assert d.value.path().read_bytes()==b'Abra a porta, por favor.'
+ print('Manual recovery OK')

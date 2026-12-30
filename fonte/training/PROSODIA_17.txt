@@ -1,0 +1,31 @@
+Prosódia relativa • Mosaico Studio 17
+FLEURS, Google, Conneau e colaboradores, 2022. Português brasileiro, pt_br.
+https://huggingface.co/datasets/google/fleurs
+Consulta ao repositório 70bb2e84b976b7e960aa89f1c648e09c59f894dd.
+Dados sob CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Pesos de intonation17.mjs sob CC BY 4.0, Mosaico Studio 17.
+
+Os três arquivos usados estão em parquet-data/pt_br no repositório. Para
+repetir o ensaio, use uma pasta externa chamada dados e renomeie os arquivos
+train, validation e test para train.parquet, validation.parquet e test.parquet.
+SHA-256 do parquet de treino
+e44e23a252c245b1152d503547ef6e63a0edfd27211f2d33bd0ee1f96247a35f
+
+Use Python 3.12 com numpy, soundfile, pyarrow, praat-parselmouth, scikit-learn
+e Node.js. A partir da pasta fonte execute
+python training/measure17.py dados
+python training/learn17.py dados
+
+O primeiro script calcula altura e energia em dez regiões após retirar silêncio
+das bordas. Trechos com poucos pontos sonoros ficam de fora. O segundo script
+usa as mesmas 22 características de texto do leitor, protege os conjuntos
+de validação e teste contra repetição de frases e seleciona uma rede com base
+na validação. Só o arquivo intonation17.mjs entra na aplicação. Os arquivos
+.rows são intermediários e contêm transcrições. Evite redistribuí-los.
+A escolha final usou uma camada oculta de 24 unidades e semente 721.
+O método estima curvas gerais. As janelas de tempo não são alinhamentos
+fonéticos de palavras individuais. Usamos regras complementares para perguntas,
+exclamações e pausas porque há poucas dessas frases no material.
+profile17.py recria a mistura de Jeff com matrizes de estilo do Kokoro.
+Os outros perfis e efeitos estão em public/tts. A codificação de cada voz
+de base e a geração da forma de onda continuam usando modelos pré-treinados.

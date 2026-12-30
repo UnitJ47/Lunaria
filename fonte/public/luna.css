@@ -1,0 +1,38 @@
+:root{--line:#383957;--dim:#b5b9d5;--bg:#0b0c1d;--panel:#17192f;--panel2:#101125;--accent:#b8afff}
+body{background:radial-gradient(ellipse at 60% 0%,#262551,transparent 68%),#0c0d1c}
+body .mast{height:60px}
+body .topbar{background:#0e1021f5}
+body .studio-tabs{padding-top:14px;gap:10px}
+body .studio-tabs button{padding:10px 16px;min-height:58px;border-radius:14px}
+body .studio-tabs button.selected{background:linear-gradient(120deg,#393669,#24294f);border-color:#9184f4}
+body .tabs-hint,#translation-studio .target{display:none}
+#translation-studio .intro{margin:14px 0 18px;border:1px solid #47478a;border-radius:20px;padding:22px 3%;min-height:clamp(160px,14vw,212px);background:linear-gradient(90deg,#080b32ee,#080b32 35%,transparent 62%),url('/noite.png') right 22% / 74% auto no-repeat,#080b32}
+#translation-studio .intro h1{font-size:clamp(32px,3.4vw,52px);margin:8px 0 4px;letter-spacing:-.045em}
+#translation-studio .intro h1 span{color:#ffcbe5;background:none}
+#translation-studio .intro p{color:#e2e4ff;font-size:15px;margin:0}
+#translation-studio .intro .eyebrow{color:#b4cbff}
+#translation-studio .card,#editor{background:linear-gradient(135deg,#1d203c,#16182f);border-color:#373b60}
+#translation-studio .dropbody{background:#14162e;border-color:#8587de}
+#translation-studio .primary,#editor .primary{background:linear-gradient(120deg,#bcbaff,#97dafa);color:#101530;border:0;font-weight:800}
+#translation-studio .dashboard{grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin:14px 0 10px}
+#translation-studio .dashboard .card{padding:14px;min-height:145px}
+#translation-studio .timing-strip{padding:12px 16px}
+#lex{margin:12px 0;padding:12px;background:#252747;border:1px solid #54578c;border-radius:12px}
+#lex summary{color:#e1daff}
+#lex-status{display:block;margin-top:6px;color:#a6e9e0}
+#editor{width:min(920px,95vw);color:#f3f4ff;border:1px solid #626793;border-radius:20px;padding:22px;max-height:94vh}
+#editor::backdrop{background:#050616ce;backdrop-filter:blur(5px)}
+.edbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:8px 0}
+#editor p,#edpage{color:#bec6e2}
+#editor h2,#edmsg{overflow-wrap:anywhere}
+#editor input,#editor textarea,#editor select{width:100%;background:#0d1024;color:white;font:inherit;border:1px solid #444a72;border-radius:9px;padding:10px}
+#editor select{max-width:180px}
+#edrows{height:46vh;overflow:auto}
+.edpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px;align-items:center;border-bottom:1px solid #383c5a;white-space:pre-wrap;overflow-wrap:anywhere}
+.edpair small{display:block;color:#ffca89;margin-top:5px}
+#edmsg{color:#ffda98}
+#editor button{flex-shrink:0}
+@media(max-width:1080px){#translation-studio .dashboard{grid-template-columns:1fr 1fr}#translation-studio .mainmetric{grid-column:1/-1}}
+@media(max-width:760px){#translation-studio .intro{background-size:cover,cover;background-position:center,right top;background-image:linear-gradient(90deg,#080b32ef,#080b3270),url('/noite.png')}#translation-studio .intro>div{width:80%}.edpair{grid-template-columns:1fr}body .studio-tabs button{padding:6px}#translation-studio .dashboard{grid-template-columns:1fr}.edbar{flex-wrap:wrap}}
+
+@media(min-width:761px) and (max-width:900px){#translation-studio .intro{background-size:cover,auto 125%}}

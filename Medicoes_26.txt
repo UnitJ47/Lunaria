@@ -1,0 +1,27 @@
+Comparação entre as interfaces e motores das versões 25 e 26 no Chromium 140 em Linux com o mesmo servidor local da 26. Dados sintéticos em inglês, tradução para português, Somente motor local. Três rodadas por formato em contextos de navegador novos. Cronômetro do clique em iniciar até a indicação de conclusão, sem somar a seleção, preparação anterior ao clique ou download. A versão 26 inicia o carregamento do modelo já na seleção. A variação inclui o tempo de atualização da interface. Não há garantia de ganhos iguais em outros arquivos.
+PDF Visual, 12 páginas com desenhos e uma frase repetida. Mediana 1,563 → 1,056 s.
+Imagens, seis PNG de 1400 × 720 com a frase em posições distintas. Mediana 1,847 → 1,474 s.
+TXT com 24 mil linhas iguais e CRLF. Mediana 0,863 → 0,791 s. Essa amostra mede reaproveitamento, não a velocidade de tradução de 24 mil frases inéditas.
+Amostras com a mesma saída da versão anterior. Abaixo, formato, segundos e prefixo SHA-256 dos pixels renderizados ou dos bytes de texto. Testes adicionais com PDF Rápido de 12 páginas e PDF escaneado de 3 páginas. Executável Windows compilado sem execução nativa.
+
+Versão 25
+pdf 1.563 665f347b901d
+png 1.847 eb377a0f6d7f
+txt 1.125 89514e9bfe05
+pdf 2.096 665f347b901d
+png 1.736 eb377a0f6d7f
+txt 0.685 89514e9bfe05
+pdf 1.471 665f347b901d
+png 1.922 eb377a0f6d7f
+txt 0.863 89514e9bfe05
+
+Versão 26
+pdf 1.399 665f347b901d
+png 1.474 eb377a0f6d7f
+txt 0.791 89514e9bfe05
+pdf 0.907 665f347b901d
+png 1.443 eb377a0f6d7f
+txt 0.571 89514e9bfe05
+pdf 1.056 665f347b901d
+png 1.538 eb377a0f6d7f
+txt 0.796 89514e9bfe05

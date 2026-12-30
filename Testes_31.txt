@@ -1,0 +1,17 @@
+LUNÁRIA 31 • RESULTADOS E LIMITES
+
+Livro de avaliação em português
+O arquivo original ficou fora do pacote. A análise foi executada no aparelho de teste, sem enviar texto do livro aos serviços de tradução. O treino gerou uma árvore de decisão numérica para estimar quando uma inicial maiúscula foi separada por engano. O modelo compara características dos caracteres, tamanho, palavras funcionais e presença no léxico de português. O treino não abrangeu síntese de voz, tradução neural nem imagens de letras.
+
+Foram reservadas as páginas múltiplas de cinco, 302 de um total de 1.514. O conjunto de treino tinha 26.333 exemplos alinhados. Para avaliar o modelo isolado nos 6.452 exemplos restantes, usamos como referência a extração independente do MuPDF com inserção de espaços desativada. Com limiar de 95% na árvore, foram 5.668 junções corretas, 725 separações mantidas corretamente, 51 junções perdidas e 8 junções indevidas em relação à referência automática. Não houve revisão humana de cada palavra. A aplicação também adota regras de idioma e proteção de artigos. Outros livros podem produzir resultados diferentes.
+
+No teste com o leitor, foram encontradas 83 entradas no sumário. O processamento de todas as páginas, incluindo a leitura do sumário e a filtragem da camada de texto, levou 7,05 segundos após a abertura do PDF em Chromium no Linux. Foram contabilizados 28.977 ajustes automáticos, 18 linhas de margem filtradas e 26 páginas candidatas a reconhecimento de imagem. Foram detectadas 3.735 ocorrências dos dois padrões “M as” e “N ão” antes da limpeza e zero depois. Isso mede esses padrões específicos. O tempo exclui geração de áudio, OCR das imagens, tradução e exportação.
+
+Aplicativo
+• Os 130 testes em JavaScript passaram, incluindo 11 novos testes para livros e direção de voz. Há testes com componentes simulados. As duas suítes Go executadas também passaram.
+• Abertura do livro, seleção de capítulos, edição e restauração do texto da página 45, tela cheia, armazenamento, retomada de página e cache. As três abas foram abertas em 400, 800, 1.024 e 1.360 pixels de largura.
+• Tradução no aparelho de um PDF sintético de quatro páginas, do português para o inglês, nos modos visual e rápido. Ambos os arquivos exportados reabriram com quatro páginas e texto em inglês. A análise detectou as oito linhas de margem de teste e oito ajustes de texto. Não houve tradução integral do livro.
+• O seletor apresentou oito vozes incluídas. A voz Helena gerou quatro segmentos de áudio com respiração, sussurro, pausa, interpretação dramática e retorno ao normal, sem falar os comandos. Foi verificada a saída de áudio e o envio das instruções. Não houve comparação auditiva com nenhum serviço comercial.
+• Conferência dos 432 recursos extraídos do executável de Windows x64, com verificação de integridade e comparação com os arquivos compilados. A interface e o servidor foram executados em Linux com Chromium. O executável Windows foi compilado para x64, sem teste de inicialização em Windows.
+
+Para reproduzir o treino, consulte os scripts extract31.py e train31.py em fonte/training. O JSON intermediário pode conter texto integral do livro. Guarde-o em pasta privada fora do aplicativo e não o distribua.

@@ -1,0 +1,5 @@
+Tesseract nativo • 20 recortes por ensaio • segundos e acertos exatos sem espaços
+workers 1 seconds 2.418 exact 18
+workers 2 seconds 1.234 exact 18
+workers 1 seconds 2.195 exact 18
+workers 2 seconds 1.113 exact 18

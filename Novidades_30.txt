@@ -1,0 +1,49 @@
+MOSAICO 30 • MUDANÇAS
+
+TRADUÇÃO
+01 • Português → inglês disponível no servidor e no motor híbrido.
+02 • Processamento híbrido de texto colado com Ctrl + Enter.
+03 • Inglês como destino das consultas em lote e por trecho.
+04 • Direção da tradução incluída na chave de memória do servidor.
+05 • Respeito ao modo de privacidade de trabalhos anteriores.
+06 • Tradução pelo navegador quando há um modelo instalado para o par.
+07 • Atalhos de menus ampliados para combate, inventário, som e controles.
+08 • Rótulos conhecidos dispensam consultas ao banco de dados.
+09 • Reaproveitamento de motores já carregados para o idioma atual.
+10 • Manutenção de zeros à esquerda, pontuação e espaços dos rótulos.
+
+VELOCIDADE E REDE
+11 • Ativação do perfil máximo e do modo híbrido em um clique.
+12 • Painel com tempo médio recente dos pedidos rápidos e estado da rede.
+13 • Exibição das traduções em espera no aparelho.
+14 • Contagem dos trechos recuperados após falhas do serviço.
+15 • Ajuste do tempo de espera com base nas respostas recentes.
+16 • Lotes online menores quando o tempo de resposta aumenta.
+17 • Retorno ao aparelho apenas dos trechos ainda pendentes.
+18 • Interrupção de consultas em caso de pausa ou perda de conexão.
+19 • Espera independente por provedor, com nova conferência das pausas.
+20 • Menos trabalho concorrente durante pressão de memória ou lentidão da interface.
+21 • Redução do tempo de espera de um motor português → inglês travado.
+
+ARQUIVOS
+22 • Fila sem o corte anterior de 500 arquivos.
+23 • Menos cópias de opções de tradução em lotes grandes.
+24 • Tratamento de colisões de nomes no ZIP, inclusive em subpastas.
+25 • Proteção contra estouro do número de entradas do ZIP comum.
+26 • PDF rápido com janelas de até 24 páginas após a primeira.
+27 • Até três tarefas de OCR em computadores compatíveis.
+28 • Pré-processamento WebGL 2 para imagens grandes compatíveis.
+29 • Uso da CPU se o filtro gráfico estiver indisponível ou ficar lento.
+30 • Segunda passagem detalhada para resultados gráficos pouco confiáveis.
+31 • Agrupamento de linhas de OCR também para português e espanhol.
+
+LEITURA
+32 • Vozes PT-BR online no seletor principal, quando disponíveis.
+33 • Preferência para vozes identificadas como naturais ou neurais.
+34 • Filtros por origem da voz antes da leitura.
+35 • Remoção de vozes repetidas pelo identificador do navegador.
+36 • Atualização do catálogo ao receber novas vozes do navegador.
+37 • Memória da voz online escolhida.
+38 • Opção de reserva com Helena ou Faber.
+39 • Ajustes de ritmo e tom conforme pontuação nas vozes compatíveis.
+40 • Opção de entonação estável para manter o ritmo natural da voz.

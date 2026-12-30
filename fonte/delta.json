@@ -1,0 +1,14 @@
+[
+  "app.js",
+  "formats.js",
+  "games18.js",
+  "index.html",
+  "ocr-client.js",
+  "plan-worker.js",
+  "raster-worker.js",
+  "short18.js",
+  "studio18.css",
+  "tables.js",
+  "translator.js",
+  "workspace-ui.js"
+]

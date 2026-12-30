@@ -1,0 +1,699 @@
+body[data-workspace] {
+  background: #090d1e;
+  isolation: isolate;
+  --tone: #c4b4ff;
+  --tone-alt: #ffa9d0;
+  --panel-ink: #141731;
+  --glass: #11132bdc;
+  --rim: #b6b7ff47;
+  --art: var(--scene-art, url('/observatory.png'));
+  --hero-y: 49%;
+}
+body[data-workspace='reader'] {
+  --tone: #ffc992;
+  --tone-alt: #ffafcc;
+  --panel-ink: #23162b;
+  --glass: #201329e6;
+  --rim: #ffcaad46;
+  --hero-y: 60%;
+}
+body[data-workspace='save'] {
+  --tone: #91eace;
+  --tone-alt: #f8da94;
+  --panel-ink: #0c2027;
+  --glass: #0c1e28e6;
+  --rim: #90e5cc50;
+  --hero-y: 51%;
+}
+#landscape {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+#landscape > div {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 50%;
+  opacity: 0;
+  transition: opacity 0.55s ease-out;
+}
+#landscape > .lit {
+  opacity: 1;
+}
+#landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #070a1d1a 0%, #09091b33 50%, #0508196b), rgba(6, 8, 23, var(--shade, 0.6));
+}
+#sky-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+body.no-landscape #landscape {
+  display: none;
+}
+body .wrap {
+  width: min(1380px, 93%);
+}
+body .topbar {
+  background: linear-gradient(120deg, #080d21f5, color-mix(in srgb, var(--panel-ink) 86%, transparent));
+  border-color: var(--rim);
+  box-shadow: 0 5px 35px #07061a62;
+}
+body .mast {
+  gap: 14px;
+}
+.mast .brand-mark {
+  background: url('/charms.png') 100% 100%/400% 400% !important;
+  border: 1px solid var(--rim);
+  border-radius: 15px !important;
+}
+.mast .brand-mark span {
+  display: none;
+}
+body .mastlinks {
+  margin-left: auto;
+  margin-right: clamp(5px, 3vw, 70px);
+}
+.mastlinks a:hover {
+  color: var(--tone);
+}
+body #open-sky {
+  color: var(--tone);
+  background: #06091d94;
+  border-color: var(--rim);
+  padding: 6px 12px 6px 7px;
+  white-space: nowrap;
+}
+#ambience {
+  position: fixed;
+  top: 70px;
+  right: clamp(14px, 5vw, 130px);
+  z-index: 9990;
+  width: min(344px, 94vw);
+  padding: 18px 22px 22px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, var(--panel-ink), #111528);
+  border: 1px solid var(--rim);
+  box-shadow: 0 26px 100px #000c;
+  max-height: 80vh;
+  overflow: auto;
+}
+#ambience .edbar {
+  margin: 0 0 15px;
+}
+#ambience label {
+  font-size: 14px;
+  margin: 13px 0;
+  color: #ebedff;
+}
+#ambience .toggle {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+#ambience .range-title {
+  display: block;
+}
+#ambience output {
+  color: var(--tone);
+  float: right;
+}
+#ambience select,
+#ambience input[type='range'] {
+  width: 100%;
+  margin-top: 9px;
+}
+#ambience select {
+  padding: 10px;
+  color: white;
+  background: #0c1025;
+  border: 1px solid #899ad15c;
+  border-radius: 12px;
+}
+#ambience input {
+  accent-color: var(--tone);
+}
+#replay-sky {
+  width: 100%;
+  margin-top: 12px;
+}
+#overture {
+  position: fixed;
+  inset: 0;
+  z-index: 15000;
+  isolation: isolate;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #030821bd, #03081b70 38%, #070c1900 75%),
+    linear-gradient(0deg, #07091e60, transparent 28%),
+    var(--art) center/cover no-repeat,
+    #101226;
+}
+#overture.showing {
+  animation: curtain var(--duration, 2.5s) ease both;
+}
+.scene-copy {
+  position: absolute;
+  left: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: start;
+  z-index: 2;
+  color: white;
+  text-shadow: 0 4px 22px #050723;
+}
+.scene-copy #seal:before {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  box-shadow: 0 0 34px #ffffff38;
+}
+.scene-copy #scene-tag {
+  font-weight: 800;
+  color: var(--tone);
+  letter-spacing: 0.26em;
+  font-size: clamp(10px, 1.12vw, 18px);
+  margin: 20px 0 9px;
+}
+.scene-copy strong {
+  font-size: clamp(37px, 6.5vw, 116px);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+.scene-copy em {
+  font:
+    italic clamp(20px, 2.5vw, 42px) Georgia,
+    serif;
+  color: #fff1d9;
+  margin-top: 16px;
+}
+.scene-copy .scene-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--tone), #ffefd4, transparent);
+  transform-origin: left;
+  margin-top: 26px;
+}
+.showing .scene-copy > * {
+  animation: scene-reveal 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.showing .scene-copy strong {
+  animation-delay: 0.12s;
+}
+.showing .scene-copy em {
+  animation-delay: 0.25s;
+}
+.showing .scene-copy .scene-line {
+  animation: starline 1.2s ease-out both;
+}
+#skip-scene {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 3;
+  right: 5%;
+  bottom: 6%;
+  font:
+    600 14px DM,
+    sans-serif;
+  color: white;
+  background: #070b20ce;
+  border: 1px solid #fff6;
+  border-radius: 30px;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+@keyframes curtain {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  79% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes scene-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes starline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.picto:before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  height: 24px;
+  width: 24px;
+  flex: none;
+  border-radius: 7px;
+  background: url('/charms.png') var(--bx) var(--by) / 400% 400% no-repeat;
+  box-shadow: 0 1px 4px #04031229;
+  transition: transform 0.24s ease;
+}
+.picto:is(button, label, summary):not(:disabled):hover:before {
+  transform: rotate(-7deg) scale(1.14);
+}
+body .studio-tabs {
+  padding-top: 17px;
+  gap: 12px;
+}
+body .studio-tabs button,
+body .studio-tabs #tab-save.selected,
+body .studio-tabs #tab-reader.selected,
+body .studio-tabs #tab-translate.selected {
+  background:
+    linear-gradient(94deg, #0a1025fc 3%, #0c122bdf 45%, #10142938),
+    var(--tab-img) 65% 55% / cover;
+  box-shadow:
+    0 10px 28px #02051d55,
+    inset 0 1px #ffffff12;
+  border: 1px solid #b2bdfa50;
+  min-height: 74px;
+  color: white;
+}
+#tab-translate {
+  --tab-img: url('/observatory.png');
+}
+#tab-reader {
+  --tab-img: url('/moonbooks.png');
+}
+#tab-save {
+  --tab-img: url('/valley.png');
+}
+body .studio-tabs button.selected[aria-selected='true'] {
+  border-color: var(--tone) !important;
+  box-shadow:
+    0 0 0 1px var(--tone),
+    0 12px 26px #03041a80 !important;
+}
+body .studio-tabs button.selected:after {
+  background: linear-gradient(90deg, transparent, var(--tone), transparent);
+}
+body .studio-tabs .tab-index {
+  font-size: 11px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: #070c21b8;
+  color: #e0e7ff;
+}
+body .studio-tabs .tab-copy b {
+  font-size: 16px;
+}
+body .studio-tabs .tab-copy small {
+  color: #d3d8e9;
+}
+body #translation-studio .intro,
+body #save-studio .panorama,
+body #save-studio.loaded .panorama,
+body #reader .panorama {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  align-items: center;
+  margin: 17px 0;
+  padding: clamp(22px, 2.55vw, 44px) 3.7%;
+  background:
+    linear-gradient(90deg, #080c22f2 0%, var(--glass) 27%, transparent 75%),
+    var(--art) 72% var(--hero-y) / cover no-repeat;
+  box-shadow:
+    0 12px 38px #0305195c,
+    inset 0 0 0 4px #090d251c;
+  min-height: clamp(175px, 17.2vw, 265px);
+  border: 1px solid var(--rim);
+  border-radius: 22px;
+}
+body #save-studio.loaded .panorama {
+  min-height: 148px;
+  padding-block: 26px;
+}
+body #translation-studio .intro h1,
+body .panorama h1 {
+  font-size: clamp(36px, 3.65vw, 64px);
+  letter-spacing: -0.055em;
+  margin: 9px 0;
+  line-height: 1.08;
+  color: white;
+}
+body #translation-studio .intro h1 span,
+body #reader .intro h1 span,
+body #save-studio .intro h1 span {
+  color: var(--tone-alt);
+}
+body #translation-studio .intro .eyebrow,
+body #reader .intro .eyebrow,
+body #save-studio .intro .eyebrow {
+  color: var(--tone);
+  letter-spacing: 0.155em;
+}
+body #translation-studio .intro p,
+body .panorama p {
+  color: #edf1ff;
+  max-width: 42ch;
+  text-shadow: 0 2px 5px #040619;
+}
+.intro:after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  pointer-events: none;
+  border: 1px solid #f6efff29;
+  border-radius: 14px;
+}
+.intro:before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: 9%;
+  width: 9px;
+  height: 9px;
+  background: #fffbe1;
+  clip-path: polygon(50% 0, 60% 37%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 37%);
+  animation: flare 2.6s ease-in-out infinite;
+}
+@keyframes flare {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.7) rotate(90deg);
+  }
+}
+body #translation-studio .card,
+body #reader .card,
+body #save-studio .card,
+body #save-studio #visual-import,
+body #save-studio .sl-workspace {
+  border: 1px solid var(--rim);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--panel-ink) 94%, transparent), var(--glass));
+  box-shadow:
+    0 12px 32px #02051b52,
+    inset 0 1px #ffffff14;
+}
+body #translation-studio #drop .dropbody {
+  background:
+    linear-gradient(90deg, #121530e6 20%, #161f48d9),
+    url('/noite.png') center 56% / cover;
+  border: 1px dashed #bab4f9ae;
+  padding: 20px 16px;
+}
+#translation-studio .fileart {
+  font-size: 0;
+  width: 50px;
+  height: 50px;
+  background: url('/charms.png') 0 0/400% 400%;
+  box-shadow: none;
+  border: 1px solid #858fc975;
+}
+body #reader #reader-drop {
+  background:
+    linear-gradient(#160f28b8, #1c1129de),
+    url('/moonbooks.png') 72% 63% / cover;
+  border-color: #f8bd8ea6;
+}
+body #reader .reader-open {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  line-height: 1.35;
+  padding: 10px 12px;
+}
+body #reader #reader-viewer:not(.in-cinema) #booktext:not(.pdf-page)[data-empty='true'],
+#reader #booktext.welcome {
+  background:
+    linear-gradient(130deg, #180e28c9, #14102b52),
+    url('/atelier.png') right bottom/auto 205%;
+  color: #fff2df;
+  text-shadow: 0 2px 12px #120927;
+}
+#reader .reader-tools .picto:before {
+  width: 27px;
+  height: 27px;
+}
+body #save-studio .sl-drop {
+  background:
+    linear-gradient(90deg, #0e3339f9, #0a2d35dc),
+    url('/valley.png') center 62% / cover;
+}
+#save-studio .sl-drop-icon {
+  font-size: 0;
+  background: url('/charms.png') 100% 100%/400% 400%;
+}
+body #translation-studio .primary,
+body #reader .primary,
+body #save-studio .primary {
+  background: linear-gradient(110deg, var(--tone), var(--tone-alt));
+  border: 1px solid #fffbdb6b;
+  color: #191622;
+  font-weight: 800;
+  box-shadow:
+    0 5px 14px #04092242,
+    inset 0 1px #fff6;
+}
+body button:not(:disabled),
+body .reader-open {
+  transition:
+    filter 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s,
+    transform 0.2s;
+}
+body .primary:not(:disabled):hover,
+body .quiet:not(:disabled):hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+body button:not(:disabled):active {
+  transform: translateY(1px);
+}
+body :focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 3px;
+}
+#reader .reader-tools #comic-settings > summary,
+#visual-import > summary {
+  line-height: 1.6;
+}
+#reader #folio-tools .picto:before,
+#timebar .picto:before,
+#save-backup:before,
+#save-export:before {
+  width: 21px;
+  height: 21px;
+}
+#reader #folio-tools button {
+  padding: 8px 11px;
+}
+#reader .viewer-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+#reader .viewer-actions button,
+#reader .viewer-pagination button {
+  white-space: nowrap;
+}
+#reader .page-view-toolbar {
+  flex-wrap: wrap;
+}
+#reader .vision-alt .quiet,
+.vision-alt .quiet {
+  margin: 3px 5px;
+  padding: 5px 9px;
+}
+.vision-actions,
+.vision-row-head {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vision-row-head small {
+  color: #bfcfe6;
+}
+.vision-row:focus-within {
+  border-color: #ffc485;
+  box-shadow: 0 0 0 2px #f7ac5e44;
+}
+#comic-review-dialog {
+  max-width: 96vw;
+  max-height: 94vh;
+}
+#comic-review-dialog .vision-stage {
+  touch-action: none;
+}
+#reader-viewer #cinema-tools button[hidden] {
+  display: none !important;
+}
+#reader-viewer .viewer-pagination #viewpage {
+  color: #f4e7ff;
+  background: #12132c;
+  border: 1px solid #58547b;
+  border-radius: 6px;
+  padding: 4px;
+}
+body.no-movement *,
+body.no-movement *::before,
+body.no-movement *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 1024px) {
+  body .wrap {
+    width: 95%;
+  }
+  body .mastlinks {
+    display: none;
+  }
+  body #open-sky {
+    margin-left: auto;
+  }
+  body .studio-tabs button {
+    padding: 10px;
+  }
+  body .studio-tabs .tab-index {
+    display: none;
+  }
+  body #translation-studio .intro,
+  body #save-studio .panorama,
+  body #reader .panorama {
+    padding: 24px 4.5%;
+  }
+  #save-studio .sl-button-group {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  body .mast {
+    gap: 6px;
+  }
+  body .version {
+    display: none;
+  }
+  body .studio-tabs {
+    gap: 6px;
+  }
+  body .studio-tabs .tab-copy b {
+    font-size: 12px;
+  }
+  body .studio-tabs button {
+    padding: 7px 2px !important;
+  }
+  body .studio-tabs .tab-copy small {
+    display: none;
+  }
+  body #translation-studio .intro,
+  body #save-studio .panorama,
+  body #reader .panorama,
+  body #save-studio.loaded .panorama {
+    padding: 22px 6%;
+    background-position: 72% 50%;
+    background-image: linear-gradient(90deg, #090821ee, #0a10258f 50%, transparent), var(--art);
+  }
+  body #translation-studio .intro h1,
+  body .panorama h1,
+  body #save-studio.loaded .panorama h1 {
+    font-size: 30px;
+  }
+  body #translation-studio .intro > div,
+  body .panorama > div {
+    width: 65%;
+    max-width: 65%;
+  }
+  body #translation-studio .intro p,
+  body .panorama p {
+    font-size: 12px;
+  }
+  .intro .eyebrow {
+    font-size: 9px;
+  }
+  #overture {
+    background-position: 70% 50%;
+  }
+  .scene-copy {
+    left: 7%;
+    top: 67%;
+  }
+  .scene-copy strong {
+    font-size: clamp(31px, 8vw, 46px);
+  }
+  #skip-scene {
+    bottom: 3%;
+  }
+  #save-studio .sl-button-group button {
+    padding: 7px 8px;
+  }
+  #save-studio .sl-actor-save {
+    position: static;
+  }
+  #timebar .picto:before {
+    display: none;
+  }
+  #reader .page-view-toolbar {
+    display: flex;
+  }
+}
+@media (max-width: 480px) {
+  body .mast .brand b {
+    font-size: 16px;
+  }
+  body .mast .brand small {
+    letter-spacing: 0.05em;
+    font-size: 8px;
+  }
+  body #open-sky {
+    font-size: 12px;
+    padding-right: 8px;
+  }
+  #reader .viewer-actions {
+    justify-content: flex-start;
+  }
+  #reader #folio-tools button {
+    font-size: 12px;
+  }
+  #translation-studio .capacity-tag {
+    display: none;
+  }
+}
+.vision-draft {
+  position: absolute;
+  pointer-events: none;
+  border: 2px dashed #ffdd99;
+  background: #ffb95336;
+  box-shadow: 0 0 0 1px #120a28aa;
+  z-index: 15;
+  border-radius: 7px;
+}

@@ -1,0 +1,42 @@
+Treinamento opcional com o CBZ original. A aplicação pronta dispensa essa etapa.
+Use uma cópia do código em pasta de trabalho separada. Os scripts gravam novos
+dados e substituem os modelos treinados nessa cópia. O arquivo index contém
+somente as regiões e a ordem revisadas para a edição enviada. Não o aplique
+em outras edições. Cada barra vertical passa ao quadro seguinte. A letra n
+marca uma caixa e coordenadas explícitas corrigem agrupamentos do detector.
+
+Ambiente de referência
+Python 3.12 com Pillow, opencv-python-headless, lxml, scikit-learn e numpy.
+Tesseract 5 e Node.js disponíveis na linha de comando. Execute na raiz de fonte.
+Coloque apenas o CBZ original na subpasta upload. Crie as pastas scan/img,
+scan/thumb, scan/block, scan/groups, scan/ocr e scan/tess. Descompacte
+public/ocr/por.traineddata.gz em scan/tess/por.traineddata.
+
+python training/read.py
+python training/blocks.py
+python training/do.py
+python training/prepare.py
+python tests/train-vision14.py
+python training/glyph.py
+python training/fit.py
+
+O treino das regiões usa 12 características dos contornos, com validação
+separando páginas completas. O treino dos símbolos usa letras de referência
+sugeridas pelo Tesseract com confiança de pelo menos 97/100. O resultado
+de validação de símbolos mede concordância com o OCR. Para conferir a
+exatidão seria necessário conferir manualmente letra por letra. Os arquivos
+do mapa da edição já estão prontos e não são alterados pelo treinamento.
+
+VERSÃO 15
+O script tests/train-vision14.py combina regions14.json e small15.json de tests.
+O segundo inclui 2.156 candidatos obtidos de páginas do PDF de Mônica. A página
+101 corresponde à página 1 do PDF. A validação reserva os identificadores de
+página que deixam resto 2 na divisão por 5. As duas resoluções de cada página
+ficam sempre no mesmo grupo. O arquivo de saída é public/regions14.js.
+
+Para reproduzir os protótipos de letras pequenas, instale também pymupdf e
+cryptography no ambiente Python. Na raiz da pasta fonte, execute
+python training/letters15.py "caminho do PDF original"
+O programa verifica o conteúdo pelo mapa associado ao arquivo. O nome do
+PDF pode mudar. Recortes de letras e texto das páginas não são exportados.
+O arquivo public/small15.json contém os 94 protótipos adicionais de letras.

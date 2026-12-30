@@ -1,0 +1,7 @@
+---------0
+[Innkeeper]
+Welcome back! The garden is beautiful.
+---------1
+if(s[200])Open the chest
+---------2
+S_INN|61|225

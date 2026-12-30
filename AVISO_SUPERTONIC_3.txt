@@ -1,0 +1,10 @@
+Supertonic 3 • Copyright (c) 2026 Supertone Inc.
+https://huggingface.co/Supertone/supertonic-3
+Referência do repositório consultado • 3cadd1ee6394adea1bd021217a0e650ede09a323
+
+O uso e a redistribuição do modelo e de seus derivados estão sujeitos à licença BigScience Open RAIL-M incluída, em especial às restrições obrigatórias da cláusula 5 e do Anexo A. Consulte LICENCA_SUPERTONIC_3.txt ou public/tts/express/LICENSE antes de usar ou distribuir o modelo. Ao redistribuí-lo, preserve os avisos, a licença e as restrições de uso e incorpore as restrições como termos obrigatórios para o destinatário.
+
+Alterações do Mosaico Studio 17 • Os quatro arquivos .ms16 nesta distribuição são derivados dos modelos ONNX originais. Pesos armazenados em meia precisão são convertidos para ponto flutuante de 32 bits durante a leitura. O script de conversão está em fonte/training/pack16.py. Os perfis F1 a F5 e M1 a M5 são combinados na memória com pesos próprios e nomes de exibição locais. Lia e Leo são personagens sintéticos que combinam perfis e modulação digital. O efeito de sussurro é processado pelo aplicativo. A geração de fala está configurada para português.
+
+Referência para a integração • https://github.com/supertone-inc/supertonic
+Exemplos de código sob a licença MIT (public/licenses/supertonic-MIT.txt).

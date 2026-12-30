@@ -1,0 +1,26 @@
+LUNÁRIA 33   •   VERIFICAÇÕES E LIMITES
+19 de dezembro de 2026
+
+PACOTE
+O programa foi compilado para Windows x64 no formato PE32+. Extraí do executável os 444 recursos públicos incorporados e comparei cada um com o arquivo de origem usando SHA-256. Todos corresponderam. O hash do executável está em SHA256.txt.
+A interface foi testada em Chromium 131 com o servidor Go compilado para Linux e o mesmo pacote de recursos. Os testes não executaram o programa no Windows, não incluíram dispositivos físicos de áudio e não medem a reprodução de todas as faixas da internet.
+Os 147 testes de Node passaram. Os testes de Go do aplicativo e do empacotador passaram. Há testes com dados sintéticos e simulações. A pasta fonte inclui o código e os testes de unidade. As verificações no navegador abaixo constituem amostras.
+
+RETRATOS E SAVES
+• Grupos novos de 24 e 27 personagens usaram 24 imagens diferentes. Com 27, três artes foram reutilizadas. O sorteio com um retrato fixado preservou esse retrato.
+• Grupos de 1 a 99 personagens, com 20 rodadas por tamanho e um perfil fixado, mantiveram diferença de no máximo um uso entre as artes no teste de distribuição. O cenário começou com uma equipe nova de cada tamanho.
+• As 24 imagens foram exportadas pelo próprio ateliê. Cada PNG tinha 360 × 360 pixels e os 24 arquivos eram distintos.
+• O exemplo Elenco_24.json gerou um pôster de 1.280 × 2.215 pixels. Importar as escolhas salvas restaurou os retratos depois de outro sorteio.
+• A troca de retratos sem editar valores manteve o conteúdo do JSON exportado. As escolhas se mantiveram ao recarregar a página no mesmo perfil e reabrir o mesmo arquivo.
+• Em um exemplo sintético de Ren’Py com dicionário e variável de confiança, o editor separou Ana e Luca. O arquivo exportado sem edição dos valores ficou idêntico ao de entrada, byte por byte. Um exemplo JSON com dois personagens também foi filtrado por nome. Isso não garante a abertura de saves de todos os jogos nem a aceitação de arquivos editados por um jogo com assinatura.
+• Na comparação de RPG Maker, o ajuste com Shift aumentou HP de 164 para 174. Desfazer e refazer recuperaram ambos os valores.
+• Em um arquivo sintético com 2.500 fichas, a lista começou com 72. A busca encontrou a de número 2.499. Na execução final local, abrir o arquivo e selecionar a lista levou cerca de 0,25 s, incluindo a automação do navegador. Uma execução de desenvolvimento levou 0,57 s. São observações pontuais em ambientes de teste, sem comparação controlada com a versão anterior.
+
+TRADUÇÃO E IMAGENS
+• A conferência encontrou uma cópia repetida em 38 arquivos. A tradução filtrada pelo tipo JSON criou um ZIP de um item com a mensagem traduzida e preservou o número, o booleano e o valor nulo. O lote completo gerou 38 saídas. O teste conferiu a integridade do ZIP, os números de linha finais e a expressão traduzida nos 36 TXT numerados.
+• Em uma imagem de 1.050 × 450 pixels, com texto em inglês em fundo branco, foram reconhecidas e redesenhadas três áreas. A substituição sobre duas áreas, o histórico, a troca de cor, a exportação de coordenadas e a reabertura da imagem editada funcionaram. O teste não avalia a precisão média em fotos desfocadas, mangás ou alfabetos diferentes.
+
+LEITOR E RÁDIO
+• Com o conto de cinco páginas, o teste marcou um intervalo, desfez a operação, avançou até a próxima página pendente, ativou duas páginas, exibiu a régua e abriu o painel de metas em tela cheia. O progresso de uma página lida voltou ao reabrir o livro.
+• O catálogo apresentou 1.115 faixas. A seleção de andamento calmo e duração de dois a quatro minutos retornou 153 títulos. O teste sorteou dez músicas, mudou a ordem, desfez, exportou, importou e rejeitou um identificador inválido. Também verificou os controles de volume e a seleção de fim de faixa. O catálogo contém metadados. A reprodução requer conexão e disponibilidade do serviço.
+• Não houve erro de JavaScript não tratado nos sete fluxos finais acima. A velocidade final depende do dispositivo, do conteúdo e dos serviços usados.
