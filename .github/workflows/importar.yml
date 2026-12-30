@@ -1,0 +1,31 @@
+name: Publicar arquivos da versão 33
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validar os 408 arquivos da distribuição para o GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          pacote="$RUNNER_TEMP/lunaria.tar.xz"
+          for parte in lunaria33-{1..4}.txt; do
+            tr -d '[:space:]' < "$parte" | base64 -d
+          done > "$pacote"
+          echo "80a0da369f7074589d0f2b7e541ca6e4b117743ee1ba1e97d1657c3fd25d4ba2  $pacote" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/arquivos"
+          tar -xJf "$pacote" -C "$RUNNER_TEMP/arquivos"
+          test "$(find "$RUNNER_TEMP/arquivos" -type f | wc -l)" = 408
+          cp -r "$RUNNER_TEMP/arquivos/." .
+          git rm -- lunaria33-{1..4}.txt
+          git add -f -- fonte Oficina Exemplos Retratos galeria *.md *.txt OFICINA.cmd
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publica código, exemplos, documentação e retratos do Lunária 33"
+          git push origin HEAD:main
