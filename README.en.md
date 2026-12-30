@@ -1,38 +1,48 @@
-<p align="center">
-  <img src="./fonte/public/lunaria.png" width="76" alt="">
-</p>
 <h1 align="center">Lunária 33</h1>
 <p align="center">
-  <b>Books, comics and manga · Game translation · Save editor</b><br>
+  <b>Game translation · Books, comics and manga · Save editor</b><br>
   <a href="./README.md">Português</a>　✦　<a href="./README.en.md">English</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/UnitJ47/Lunaria/releases/tag/v33.0"><b>Downloads</b></a>　·　
+  <a href="https://github.com/UnitJ47/Lunaria/releases/download/v33.0/Lunaria_33_Windows_x64.zip"><img src="./galeria/lunaria-en.svg" width="480" alt="Download the full app · Lunária 33 · Windows x64 · ZIP · 485 MB"></a><br>
+  <a href="#getting-started">Getting started</a>　·　
   <a href="./Exemplos/A_lua_no_bolso.pdf">Read the story in Portuguese</a>　·　
+  <a href="https://github.com/UnitJ47/Lunaria/releases/tag/v33.0">All downloads</a>　·　
   <a href="./Novidades_33.txt">Changelog in Portuguese</a>
 </p>
 
-On Wednesday, the sea washed a button ashore. That night, Lia spotted a hole in the sky exactly the size of that button.
+## Getting started
 
-**A lua no bolso** (*The Moon in My Pocket*) is a five-page story bundled with Lunária. Open the PDF here on GitHub or follow along in the reader with Brazilian Portuguese narration and a line guide.
+1. **[Download the full Windows x64 app](https://github.com/UnitJ47/Lunaria/releases/download/v33.0/Lunaria_33_Windows_x64.zip).** Choose `Lunaria_33_Windows_x64.zip` (485 MB). It includes the application, models, source code and examples.
+2. **Extract all files** to a new folder. Close any older version before continuing.
+3. **Run `Lunaria_33_Windows_x64.exe`** from the extracted folder. The app opens in your browser. Keep the server window open while you use Lunária. The interface is in Portuguese.
+
+### Translate a game file
+
+Open **Tradutor** (Translator) and choose the translation direction. For an RPG Maker project, start with a copy of a JSON or TXT dialogue file.
+
+1. Click **Escolher arquivos** (Choose files) and check the queue.
+2. For private text, select **Só no aparelho** (On-device only) and check the installed languages. Hybrid mode may send text to external services.
+3. Click **Iniciar tradução** (Start translation). When it finishes, click **Baixar ZIP** (Download ZIP) and test the result in a copy of the game.
+
+To try a single line in English or Portuguese, open **Traduzir texto colado**, paste the line and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.
+
+### Read a book, comic or manga
+
+Select **Leitor → Abrir livro** (Reader → Open book) and open [A lua no bolso](./Exemplos/A_lua_no_bolso.pdf) in the `Exemplos` folder. This short story has five pages. Press <kbd>D</kbd> for a two-page spread or <kbd>R</kbd> for a line guide.
+
+For comics, use **Abrir HQ / mangá em PDF ou CBZ**. If the first panel is on the right, select **Direita para esquerda** (Right to left) under **Folhear**.
 
 [![The first two pages of the story in the reader](./galeria/Leitor_Lunaria.webp)](./Exemplos/A_lua_no_bolso.pdf)
 
-## What’s in the release
+Choose a voice to hear the story in Brazilian Portuguese. Press <kbd>Alt</kbd> + <kbd>M</kbd> for the radio, which streams tracks over the internet.
 
-| Package | Contents |
-| --- | --- |
-| [Save workshop](https://github.com/UnitJ47/Lunaria/releases/download/v33.0/Lunaria_33_Oficina.zip) | Standalone Python editor with a fictional cast to try out. |
-| [Source code](https://github.com/UnitJ47/Lunaria/releases/download/v33.0/Lunaria_33_Fontes.zip) | Version 33 code, tests, workshop, examples, gallery and documentation. |
-
-> These two packages cover the workshop and development. The full Windows x64 app uses models and assets embedded in the original executable, which is not included in either ZIP.
-
-### Run the workshop
-
-1. Extract the workshop ZIP. With Python 3.11 or newer installed, run `OFICINA.cmd` on Windows or `python3 Oficina/iniciar.py` from the extracted directory.
-2. Keep the terminal open. Load [Elenco_24.json](./Exemplos/Elenco_24.json) in the local page that opens.
-3. Change a number, export a copy and reopen the copy to check it. Keep your original game save in a separate folder.
+<p align="center">
+  <a href="./galeria/Seletor_de_vozes.webp"><img src="./galeria/Seletor_de_vozes.webp" alt="Voice picker" width="42%"></a>
+  <a href="./galeria/Radio_Lunaria.webp"><img src="./galeria/Radio_Lunaria.webp" alt="Lunária radio" width="55%"></a><br>
+  <sub>All three screenshots are from version 32 and were bundled with version 33.</sub>
+</p>
 
 ## Portrait studio · Aurora and Eclipse
 
@@ -77,20 +87,41 @@ On Wednesday, the sea washed a button ashore. That night, Lia spotted a hole in 
 
 </details>
 
-In the full app’s save editor, load the sample party and press <kbd>Alt</kbd> + <kbd>G</kbd>. Lock one portrait, shuffle the rest of the cast and make a party poster. Portrait choices stay separate from the data you export to the game.
+1. Open **Editor de saves → Abrir save** (Save editor → Open save) and choose [Elenco_24.json](./Exemplos/Elenco_24.json) from the `Exemplos` folder. This fictional party lets you try out the editor.
+2. Press <kbd>Alt</kbd> + <kbd>G</kbd>, lock one portrait and click **Sortear grupo** (Shuffle party). The locked portrait stays in place while the others change.
+3. Select **Organizar meu elenco → Pôster do grupo** to save a party poster. Portraits stay separate from the exported game data.
 
-## Inside the full app
+When editing a real game, keep the original save. Review your changes and export a copy.
 
-- **Books and comics** · Open a PDF or CBZ. Press <kbd>D</kbd> for a two-page spread and <kbd>R</kbd> for a line guide. Switch to right-to-left reading for manga.
-- **Translation** · Organize files in the queue and review text detected in images. For private documents, select **Só no aparelho** (on-device only) and check the installed languages. Hybrid mode may send text to external services.
-- **RPG Maker** · Compare two character sheets and review the changed attributes before exporting.
-- **Narration and radio** · Pick a voice or press <kbd>Alt</kbd> + <kbd>M</kbd> to open the radio. Tracks stream over the internet when you choose to play them.
+## Which file should I download?
 
-<p align="center">
-  <a href="./galeria/Seletor_de_vozes.webp"><img src="./galeria/Seletor_de_vozes.webp" alt="Voice picker" width="42%"></a>
-  <a href="./galeria/Radio_Lunaria.webp"><img src="./galeria/Radio_Lunaria.webp" alt="Lunária radio" width="55%"></a><br>
-  <sub>All three screenshots are from version 32 and were bundled with version 33.</sub>
-</p>
+| Package | Contents |
+| --- | --- |
+| **[Full application](https://github.com/UnitJ47/Lunaria/releases/download/v33.0/Lunaria_33_Windows_x64.zip)** | **Windows x64 · 485 MB** · Includes the executable, models and examples. |
+| [Save workshop](https://github.com/UnitJ47/Lunaria/releases/download/v33.0/Lunaria_33_Oficina.zip) | Standalone Python editor with a fictional cast to try out. |
+| [Source code](https://github.com/UnitJ47/Lunaria/releases/download/v33.0/Lunaria_33_Fontes.zip) | Version 33 code, tests, workshop, examples, gallery and documentation. |
+
+<details>
+<summary><b>Run the standalone save workshop</b></summary>
+
+1. Extract the workshop ZIP. With Python 3.11 or newer installed, run `OFICINA.cmd` on Windows or `python3 Oficina/iniciar.py` from the extracted directory.
+2. Keep the terminal open. Load [Elenco_24.json](./Exemplos/Elenco_24.json) in the local page that opens.
+3. Change a number, export a copy and reopen the copy to check it. Keep your original game save in a separate folder.
+
+</details>
+
+<details>
+<summary><b>Verify the full Windows ZIP</b></summary>
+
+Open PowerShell in the download folder and run
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\Lunaria_33_Windows_x64.zip"
+```
+
+The ZIP’s SHA-256 should be `d172bdbee6e6320b50ccb05689490e54ce9f30528171cb97c02f6b3b28fc1218`.
+
+</details>
 
 <details>
 <summary><b>Development and testing</b></summary>
